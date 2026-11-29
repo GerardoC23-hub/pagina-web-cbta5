@@ -6,9 +6,9 @@ $description = 'Sitio oficial del CBTa No. 5 de Huejutla de Reyes, Hidalgo: ofer
 $styles      = [];
 
 // Datos que muestra la página
-require __DIR__ . '/backend/publico/inicio-datos.php';
-require __DIR__ . '/includes/head.php';
-require __DIR__ . '/includes/header.php';
+require __DIR__ . '/publico/inicio/pagina-datos.php';
+require __DIR__ . '/comun/cabecera-html.php';
+require __DIR__ . '/comun/encabezado.php';
 ?>
 
 <main id="principal">
@@ -35,8 +35,8 @@ require __DIR__ . '/includes/header.php';
                         <p class="lead fs-5 fw-normal text-body-secondary mb-0"><?= htmlspecialchars($slide['descripcion'], ENT_QUOTES, 'UTF-8') ?></p>
                       <?php endif; ?>
                       <div class="d-flex flex-wrap gap-3">
-                        <a class="btn btn-primary" href="pages/nuevo-ingreso.php">Nuevo ingreso</a>
-                        <a class="btn btn-outline-primary" href="pages/nosotros.php">Conocer el plantel</a>
+                        <a class="btn btn-primary" href="publico/nuevo-ingreso/pagina.php">Nuevo ingreso</a>
+                        <a class="btn btn-outline-primary" href="publico/nosotros/pagina.php">Conocer el plantel</a>
                       </div>
                     </div>
                     <div class="col-lg-6">
@@ -60,19 +60,19 @@ require __DIR__ . '/includes/header.php';
       <nav aria-label="Accesos directos">
         <ul class="row row-cols-1 row-cols-md-3 g-3 list-unstyled mt-1 mb-0">
           <li class="col">
-            <a class="card card-hover h-100 flex-row align-items-center gap-3 p-3 quick-link text-reset text-decoration-none" href="pages/nuevo-ingreso.php">
+            <a class="card card-hover h-100 flex-row align-items-center gap-3 p-3 quick-link text-reset text-decoration-none" href="publico/nuevo-ingreso/pagina.php">
               <img class="rounded-circle bg-success-subtle p-2 flex-shrink-0" src="assets/img/icons/calendar.svg" width="44" height="44" alt="">
               <span><strong class="d-block">Nuevo ingreso</strong><small class="text-body-secondary">Requisitos y fechas</small></span>
             </a>
           </li>
           <li class="col">
-            <a class="card card-hover h-100 flex-row align-items-center gap-3 p-3 quick-link text-reset text-decoration-none" href="pages/documentos.php">
+            <a class="card card-hover h-100 flex-row align-items-center gap-3 p-3 quick-link text-reset text-decoration-none" href="publico/documentos/pagina.php">
               <img class="rounded-circle bg-success-subtle p-2 flex-shrink-0" src="assets/img/icons/document.svg" width="44" height="44" alt="">
               <span><strong class="d-block">Documentos</strong><small class="text-body-secondary">Convocatorias</small></span>
             </a>
           </li>
           <li class="col">
-            <a class="card card-hover h-100 flex-row align-items-center gap-3 p-3 quick-link text-reset text-decoration-none" href="pages/solicitudes.php">
+            <a class="card card-hover h-100 flex-row align-items-center gap-3 p-3 quick-link text-reset text-decoration-none" href="publico/solicitudes/pagina.php">
               <img class="rounded-circle bg-success-subtle p-2 flex-shrink-0" src="assets/img/icons/edit.svg" width="44" height="44" alt="">
               <span><strong class="d-block">Solicitudes en línea</strong><small class="text-body-secondary">Trámites sin ir al plantel</small></span>
             </a>
@@ -90,14 +90,14 @@ require __DIR__ . '/includes/header.php';
           <h2 class="section-title mb-0" id="careers-title">Oferta educativa</h2>
           <p class="text-body-secondary mt-1 mb-0">Elige la carrera técnica que se parezca más a ti.</p>
         </div>
-        <a class="btn btn-outline-primary" href="pages/oferta.php">Ver toda la oferta</a>
+        <a class="btn btn-outline-primary" href="publico/oferta/pagina.php">Ver toda la oferta</a>
       </div>
       <?php if ($careers): ?>
         <ul class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-3 list-unstyled mb-0">
           <?php foreach ($careers as $i => $career): ?>
             <li class="col<?= $i === 3 ? ' d-none d-md-block' : '' ?>">
               <article class="card card-hover h-100 p-4">
-                <h3 class="card-title h5 fw-bold mb-2"><a class="stretched-link text-reset text-decoration-none" href="pages/oferta.php"><?= h($career['nombre']) ?></a></h3>
+                <h3 class="card-title h5 fw-bold mb-2"><a class="stretched-link text-reset text-decoration-none" href="publico/oferta/pagina.php"><?= h($career['nombre']) ?></a></h3>
                 <?php if ($career['descripcion']): ?>
                   <p class="card-text text-body-secondary mb-3"><?= h($career['descripcion']) ?></p>
                 <?php endif; ?>
@@ -121,7 +121,7 @@ require __DIR__ . '/includes/header.php';
             <h2 class="section-title mb-0" id="admission-title">Nuevo ingreso en <?= count($steps) ?> pasos</h2>
             <p class="text-body-secondary mt-1 mb-0"><?= h($admission['ingreso_nota'] ?? 'Las fechas se publicarán aquí.') ?></p>
           </div>
-          <a class="btn btn-outline-primary" href="pages/nuevo-ingreso.php">Ver requisitos y fechas</a>
+          <a class="btn btn-outline-primary" href="publico/nuevo-ingreso/pagina.php">Ver requisitos y fechas</a>
         </div>
         <ol class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-3 list-unstyled mb-0">
           <?php foreach ($steps as $i => $step): ?>
@@ -142,7 +142,7 @@ require __DIR__ . '/includes/header.php';
           <h2 class="section-title mb-0" id="news-title">Noticias y avisos</h2>
           <p class="text-body-secondary mt-1 mb-0">Lo más reciente del plantel.</p>
         </div>
-        <a class="btn btn-outline-primary" href="pages/noticias.php">Ver todas</a>
+        <a class="btn btn-outline-primary" href="publico/noticias/lista.php">Ver todas</a>
       </div>
       <?php if ($news): ?>
         <ul class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4 list-unstyled mb-0">
@@ -151,7 +151,7 @@ require __DIR__ . '/includes/header.php';
               <article class="card card-hover h-100 p-4">
                 <img class="photo" src="<?= h(siteFile($post['imagen'], '')) ?>" width="640" height="360" alt="<?= h($post['titulo']) ?><?= $post['imagen'] ? '' : ' (foto por agregar)' ?>" loading="lazy">
                 <div class="d-flex flex-wrap align-items-center gap-2 mt-3 small text-body-secondary"><span class="badge rounded-pill <?= $newsBadges[$post['categoria']] ?? $newsBadges['Noticia'] ?>"><?= h($post['categoria']) ?></span><time datetime="<?= h($post['fecha_publicacion']) ?>"><?= h(formatDateEs($post['fecha_publicacion'])) ?></time></div>
-                <h3 class="card-title h5 fw-bold mb-2"><a class="stretched-link text-reset text-decoration-none" href="pages/noticias.php"><?= h($post['titulo']) ?></a></h3>
+                <h3 class="card-title h5 fw-bold mb-2"><a class="stretched-link text-reset text-decoration-none" href="publico/noticias/lista.php"><?= h($post['titulo']) ?></a></h3>
                 <?php if ($post['resumen']): ?>
                   <p class="card-text text-body-secondary mb-3"><?= h($post['resumen']) ?></p>
                 <?php endif; ?>
@@ -174,12 +174,12 @@ require __DIR__ . '/includes/header.php';
           <h2 class="section-title mb-0" id="life-title">Vida estudiantil</h2>
           <p class="text-body-secondary mt-1 mb-0">Clubes, actividades y servicios del plantel.</p>
         </div>
-        <a class="btn btn-outline-primary" href="pages/clubes.php">Ver todo</a>
+        <a class="btn btn-outline-primary" href="publico/clubes/lista.php">Ver todo</a>
       </div>
       <?php if ($activities): ?>
         <ul class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4 list-unstyled mb-0">
           <?php foreach ($activities as $activity): ?>
-            <?php $activityLink = $activity['tipo'] === 'Servicio' ? 'pages/servicios.php' : 'pages/clubes.php'; ?>
+            <?php $activityLink = $activity['tipo'] === 'Servicio' ? 'publico/servicios/lista.php' : 'publico/clubes/lista.php'; ?>
             <li class="col">
               <article class="card card-hover h-100 p-4">
                 <img class="photo" src="<?= h(siteFile($activity['imagen'], '')) ?>" width="640" height="360" alt="<?= h($activity['nombre']) ?><?= $activity['imagen'] ? '' : ' (foto por agregar)' ?>" loading="lazy">
@@ -201,4 +201,4 @@ require __DIR__ . '/includes/header.php';
 
 </main>
 
-<?php require __DIR__ . '/includes/footer.php'; ?>
+<?php require __DIR__ . '/comun/pie.php'; ?>

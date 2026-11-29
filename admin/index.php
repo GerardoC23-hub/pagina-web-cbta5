@@ -1,5 +1,5 @@
 <?php
-require __DIR__ . '/../includes/panel-auth.php';
+require __DIR__ . '/../comun/sesion-panel.php';
 panel_require_login();
 
 $base      = '../';
@@ -9,8 +9,8 @@ $withSite  = false;
 $noindex   = true;
 $panelPage = 'inicio';
 
-require __DIR__ . '/../includes/head.php';
-require __DIR__ . '/../includes/panel-layout-start.php';
+require __DIR__ . '/../comun/cabecera-html.php';
+require __DIR__ . '/../comun/panel-inicio.php';
 ?>
 
       <section class="rounded p-4 mb-4 text-white bg-brand border-bottom border-4 border-warning-subtle" aria-labelledby="welcome-title">
@@ -18,4 +18,4 @@ require __DIR__ . '/../includes/panel-layout-start.php';
         <p class="mb-0 text-gold">Usa el menú de la izquierda para administrar el sitio. Tu rol: <?= htmlspecialchars($user['role'], ENT_QUOTES, 'UTF-8') ?>.</p>
       </section>
 
-<?php require __DIR__ . '/../includes/panel-layout-end.php'; ?>
+<?php require __DIR__ . '/../comun/panel-fin.php'; ?>
