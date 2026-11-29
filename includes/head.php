@@ -1,5 +1,9 @@
 <?php
 
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+
 $base        = $base ?? '';
 $title       = $title ?? 'CBTa No. 5 · Huejutla de Reyes, Hgo.';
 $description = $description ?? '';
