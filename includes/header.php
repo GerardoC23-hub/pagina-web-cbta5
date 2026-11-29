@@ -63,7 +63,11 @@ $base   = $base ?? '';
           <li class="nav-item"><a class="nav-link text-white fw-semibold py-3<?= $pagina === 'contacto' ? ' active' : '' ?>"<?= $pagina === 'contacto' ? ' aria-current="page"' : '' ?> href="<?= $base ?>pages/contacto.php">Contacto</a></li>
 
           <li class="nav-item d-grid d-xl-block ms-xl-2 mt-3 mt-xl-0">
+<?php if (isset($_SESSION['student'])): ?>
+            <a class="btn btn-gold" href="<?= $base ?>pages/mi-espacio.php">Mi espacio</a>
+<?php else: ?>
             <a class="btn btn-gold" href="<?= $base ?>pages/acceso.php">Acceso alumnos</a>
+<?php endif; ?>
           </li>
 
         </ul>
