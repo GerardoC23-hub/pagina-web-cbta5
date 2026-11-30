@@ -6,7 +6,7 @@ require_once __DIR__ . '/../../comun/datos-sitio.php';
 
 // 1. El servicio que se pidió
 $id   = (int) ($_GET['id'] ?? 0);
-$sql  = "SELECT id_actividad, nombre, descripcion, horario, imagen, imagen_credito
+$sql  = "SELECT id_actividad, nombre, descripcion, detalle, horario, responsable, imagen, imagen_credito
          FROM tblweb_actividades
          WHERE id_actividad = ? AND tipo = 'Servicio' AND visible = 1";
 $stmt = mysqli_prepare($conexion, $sql);
@@ -18,11 +18,11 @@ mysqli_stmt_close($stmt);
 // 2. Los demás servicios, para "También te puede interesar"
 $others = [];
 if ($item !== null) {
-    $sql  = "SELECT id_actividad, nombre, descripcion, horario, imagen
+    $sql  = "SELECT id_actividad, nombre, descripcion, horario, responsable, imagen
              FROM tblweb_actividades
              WHERE tipo = 'Servicio' AND visible = 1 AND id_actividad <> ?
              ORDER BY orden ASC, id_actividad ASC
-             LIMIT 4";
+             LIMIT 6";
     $stmt = mysqli_prepare($conexion, $sql);
     mysqli_stmt_bind_param($stmt, "i", $id);
     mysqli_stmt_execute($stmt);

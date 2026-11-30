@@ -1,5 +1,6 @@
 
 <?php
+require_once __DIR__ . '/../../comun/paginacion.php';
 require __DIR__ . '/../../comun/sesion-panel.php';
 panel_require_login();
 
@@ -123,7 +124,7 @@ if (!in_array($estado, ['todos', '1', '0'], true)) {
 }
 
 $pagina = max(1, (int) ($_GET['pagina'] ?? 1));
-$porPagina = 10;
+$porPagina = 6;
 
 // CLASIFICACIÓN DE DOCUMENTOS
 
@@ -564,38 +565,7 @@ require __DIR__ . '/../../comun/panel-inicio.php';
             <?= $total ?> documentos encontrados
         </span>
 
-        <?php if ($totalPaginas > 1): ?>
-
-            <nav aria-label="Paginación de documentos">
-
-                <ul class="pagination pagination-sm mb-0">
-
-                    <?php for ($p = 1; $p <= $totalPaginas; $p++): ?>
-
-                        <li class="page-item
-                            <?= $pagina === $p ? 'active' : '' ?>">
-
-                            <a
-                                class="page-link"
-                                href="?<?= docEscapar(http_build_query([
-                                    'grupo' => $grupo,
-                                    'buscar' => $buscar,
-                                    'estado' => $estado,
-                                    'pagina' => $p
-                                ])) ?>"
-                            >
-                                <?= $p ?>
-                            </a>
-
-                        </li>
-
-                    <?php endfor; ?>
-
-                </ul>
-
-            </nav>
-
-        <?php endif; ?>
+        <?php showPager($pagina, $totalPaginas, 'pagina'); ?>
 
     </div>
 

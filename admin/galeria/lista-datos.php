@@ -35,3 +35,7 @@ if ($tab === 'albums') {
   $result = mysqli_stmt_get_result($stmt);
 }
 $total = mysqli_num_rows($result);
+
+require_once __DIR__ . '/../../comun/paginacion.php';
+$rows = mysqli_fetch_all($result, MYSQLI_ASSOC);
+[$rows, $page, $totalPages] = paginateRows($rows);

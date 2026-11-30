@@ -31,5 +31,8 @@ mysqli_stmt_execute($stmt);
 $items = mysqli_fetch_all(mysqli_stmt_get_result($stmt), MYSQLI_ASSOC);
 $total = count($items);
 
+require_once __DIR__ . '/../../comun/paginacion.php';
+[$items, $page, $totalPages] = paginateRows($items, 6);
+
 // 4. Colores de la insignia del álbum (se repiten en orden)
 $badgeClasses = ['bg-success-subtle text-success-emphasis', 'bg-info-subtle text-info-emphasis', 'bg-warning-subtle text-warning-emphasis'];

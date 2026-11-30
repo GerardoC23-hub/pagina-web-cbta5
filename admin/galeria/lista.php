@@ -53,7 +53,7 @@ require __DIR__ . '/../../comun/panel-inicio.php';
               </tr>
             </thead>
             <tbody>
-<?php while ($album = mysqli_fetch_assoc($result)): ?>
+<?php foreach ($rows as $album): ?>
               <tr>
                 <th class="fw-bold" scope="row"><?= e($album['nombre']) ?></th>
                 <td><?= (int) $album['orden'] ?></td>
@@ -65,11 +65,12 @@ require __DIR__ . '/../../comun/panel-inicio.php';
                   </div>
                 </td>
               </tr>
-<?php endwhile; ?>
+<?php endforeach; ?>
             </tbody>
           </table>
         </div>
       </div>
+<?php showPager($page, $totalPages); ?>
 <?php else: ?>
       <div class="card">
         <div class="table-responsive">
@@ -86,7 +87,7 @@ require __DIR__ . '/../../comun/panel-inicio.php';
               </tr>
             </thead>
             <tbody>
-<?php while ($item = mysqli_fetch_assoc($result)): ?>
+<?php foreach ($rows as $item): ?>
 <?php
 $file  = $tab === 'photos' ? $item['archivo'] : $item['miniatura'];
 $image = $file ? $base . $file : $base . 'assets/img/placeholder.svg';
@@ -114,11 +115,12 @@ $image = $file ? $base . $file : $base . 'assets/img/placeholder.svg';
                   </div>
                 </td>
               </tr>
-<?php endwhile; ?>
+<?php endforeach; ?>
             </tbody>
           </table>
         </div>
       </div>
+<?php showPager($page, $totalPages); ?>
 <?php endif; ?>
 
       <!-- Ventana: agregar o editar álbum -->

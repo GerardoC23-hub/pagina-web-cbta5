@@ -74,6 +74,7 @@ require __DIR__ . '/../../comun/panel-inicio.php';
           </tbody>
         </table>
       </div>
+<?php showPager($page, $totalPages); ?>
 <?php else: ?>
       <div class="alert alert-info" role="status">No hay productos todavía. Usa «Nuevo producto» para crear el primero.</div>
 <?php endif; ?>

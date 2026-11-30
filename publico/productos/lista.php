@@ -32,10 +32,8 @@ require __DIR__ . '/../../comun/encabezado.php';
 <?php endif; ?>
     </div>
 
-<?php if (!$products): ?>
-    <div class="alert alert-secondary">Todavía no hay productos publicados.</div>
-<?php else: ?>
-    <ul class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-4 list-unstyled">
+<?php if ($products): ?>
+    <ul class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4 list-unstyled">
 <?php foreach ($products as $product): ?>
       <li class="col">
         <article class="card h-100 p-3">
@@ -49,6 +47,7 @@ require __DIR__ . '/../../comun/encabezado.php';
       </li>
 <?php endforeach; ?>
     </ul>
+    <?php showPager($page, $totalPages); ?>
 <?php endif; ?>
 
   </div>

@@ -21,9 +21,7 @@ require __DIR__ . '/../../comun/encabezado.php';
       <p class="lead text-body-secondary mb-4">Respuestas a las dudas más comunes.</p>
 
       <!-- Preguntas -->
-<?php if (!$faqs): ?>
-      <div class="alert alert-info mb-0">Todavía no hay preguntas publicadas. Vuelve pronto.</div>
-<?php else: ?>
+<?php if ($faqs): ?>
       <div class="accordion" id="faq-list">
 <?php foreach ($faqs as $index => $faq): ?>
         <div class="accordion-item mb-3 border rounded overflow-hidden">

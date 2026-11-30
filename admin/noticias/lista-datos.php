@@ -30,3 +30,6 @@ $news   = mysqli_fetch_all(mysqli_stmt_get_result($stmt), MYSQLI_ASSOC);
 mysqli_stmt_close($stmt);
 
 $total = count($news);
+
+require_once __DIR__ . '/../../comun/paginacion.php';
+[$news, $page, $totalPages] = paginateRows($news);

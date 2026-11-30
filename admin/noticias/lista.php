@@ -98,6 +98,7 @@ if ($item['estado'] === 'Borrador') {
             </tbody>
           </table>
         </div>
+<?php showPager($page, $totalPages); ?>
       </div>
 <?php else: ?>
       <div class="alert alert-info" role="status">No hay noticias<?= ($category !== '' || $state !== '') ? ' con esos filtros' : ' todavía. Usa «Agregar noticia» para crear la primera' ?>.</div>

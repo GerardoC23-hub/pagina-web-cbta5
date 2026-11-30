@@ -25,6 +25,9 @@ mysqli_stmt_close($stmt);
 
 $total = count($news);
 
+require_once __DIR__ . '/../../comun/paginacion.php';
+[$news, $page, $totalPages] = paginateRows($news, 6);
+
 // 3. Color de la etiqueta de cada categoría (diseño)
 $badgeColors = [
   'Noticia' => 'bg-secondary-subtle text-secondary-emphasis',

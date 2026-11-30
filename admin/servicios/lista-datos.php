@@ -18,3 +18,6 @@ $sql      = "SELECT id_actividad, nombre, descripcion, horario
 $services = mysqli_fetch_all(mysqli_query($conexion, $sql), MYSQLI_ASSOC);
 
 $total = count($services);
+
+require_once __DIR__ . '/../../comun/paginacion.php';
+[$services, $page, $totalPages] = paginateRows($services);

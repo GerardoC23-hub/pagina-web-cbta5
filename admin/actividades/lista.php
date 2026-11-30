@@ -44,6 +44,9 @@ mysqli_stmt_close($stmt);
 
 $total = count($actividades);
 
+require_once __DIR__ . '/../../comun/paginacion.php';
+[$actividades, $page, $totalPages] = paginateRows($actividades);
+
 $base      = '../../';
 $title     = 'Actividades · Panel de administración';
 $styles    = ['pages/panel.css'];
@@ -267,6 +270,7 @@ require __DIR__ . '/../../comun/panel-inicio.php';
 
     </table>
   </div>
+<?php showPager($page, $totalPages); ?>
 
   <div class="card-footer bg-white p-3">
     <span class="text-secondary small">

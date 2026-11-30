@@ -5,6 +5,7 @@ $styles = [];
 
 // Datos que muestra la pantalla
 require __DIR__ . '/detalle-datos.php';
+require_once __DIR__ . '/../../comun/detalle-texto.php';
 
 if ($item === null) {
     http_response_code(404);
@@ -50,16 +51,19 @@ require __DIR__ . '/../../comun/encabezado.php';
 <?php endif; ?>
         <p class="fs-5 text-body-secondary mb-4"><?= h($item['descripcion']) ?></p>
 
+<?php if ($item['detalle']): ?>
+<?php showDetailText($item['detalle']); ?>
+<?php endif; ?>
+
+<?php if ($item['horario'] || $item['responsable']): ?>
+        <section class="card p-4 my-4" aria-labelledby="schedule-title">
+          <h2 class="h6 fw-bold mb-2" id="schedule-title">Atención</h2>
 <?php if ($item['horario']): ?>
-        <section class="card p-4 mb-4" aria-labelledby="schedule-title">
-          <h2 class="h6 fw-bold mb-2" id="schedule-title">Horario</h2>
-          <p class="d-flex gap-2 text-body-secondary mb-0">
-            <svg class="flex-shrink-0 mt-1" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true">
-              <path d="M8 3.5a.5.5 0 0 0-1 0V9a.5.5 0 0 0 .252.434l3.5 2a.5.5 0 0 0 .496-.868L8 8.71z"/>
-              <path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16m7-8A7 7 0 1 1 1 8a7 7 0 0 1 14 0"/>
-            </svg>
-            <span><?= h($item['horario']) ?></span>
-          </p>
+          <p class="text-body-secondary mb-1"><strong>Horario:</strong> <?= h($item['horario']) ?></p>
+<?php endif; ?>
+<?php if ($item['responsable']): ?>
+          <p class="text-body-secondary mb-0"><strong>Responsable:</strong> <?= h($item['responsable']) ?></p>
+<?php endif; ?>
         </section>
 <?php endif; ?>
 
@@ -75,7 +79,7 @@ require __DIR__ . '/../../comun/encabezado.php';
 <?php if ($others): ?>
     <section class="section" aria-labelledby="related-title">
       <h2 class="mb-4" id="related-title">También te puede interesar</h2>
-      <ul class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-4 list-unstyled mb-0">
+      <ul class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4 list-unstyled mb-0">
 <?php foreach ($others as $service): ?>
         <li class="col">
 <?php require __DIR__ . '/../../comun/tarjeta-servicio.php'; ?>

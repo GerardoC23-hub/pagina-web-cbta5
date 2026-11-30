@@ -1,5 +1,6 @@
 
 <?php
+require_once __DIR__ . '/../../comun/paginacion.php';
 require_once __DIR__ . '/../../config/conexion.php';
 
 $soloMateriales = $soloMateriales ?? false;
@@ -148,7 +149,7 @@ $paginaActual = max(
     (int)filter_input(INPUT_GET, 'pagina', FILTER_VALIDATE_INT)
 );
 
-$porPagina = 8;
+$porPagina = 6;
 $total = 0;
 $totalPaginas = 1;
 $documentos = [];
@@ -513,7 +514,7 @@ require __DIR__ . '/../../comun/encabezado.php';
                         : 'No disponible';
                     ?>
 
-                    <div class="col-12 col-lg-6">
+                    <div class="col-12 col-md-6 col-lg-4">
 
                         <article class="card border-0 shadow-sm h-100">
 
@@ -589,72 +590,7 @@ require __DIR__ . '/../../comun/encabezado.php';
 
             <!-- PAGINACIÓN -->
 
-            <?php if ($totalPaginas > 1): ?>
-
-                <nav class="mt-4"
-                     aria-label="Páginas de documentos">
-
-                    <ul class="pagination justify-content-center gap-2">
-
-                        <li class="page-item
-                            <?= $paginaActual <= 1 ? 'disabled' : '' ?>">
-
-                            <a
-                                class="page-link"
-                                href="<?= docEscapar(
-                                    enlaceDocumentos(
-                                        $rutaPagina,
-                                        max(1, $paginaActual - 1),
-                                        $buscar,
-                                        $categoria
-                                    )
-                                ) ?>"
-                            >
-                                Anterior
-                            </a>
-
-                        </li>
-
-                        <li class="page-item disabled">
-
-                            <span class="page-link">
-
-                                Página <?= $paginaActual ?>
-                                de <?= $totalPaginas ?>
-
-                            </span>
-
-                        </li>
-
-                        <li class="page-item
-                            <?= $paginaActual >= $totalPaginas
-                                ? 'disabled'
-                                : '' ?>">
-
-                            <a
-                                class="page-link"
-                                href="<?= docEscapar(
-                                    enlaceDocumentos(
-                                        $rutaPagina,
-                                        min(
-                                            $totalPaginas,
-                                            $paginaActual + 1
-                                        ),
-                                        $buscar,
-                                        $categoria
-                                    )
-                                ) ?>"
-                            >
-                                Siguiente
-                            </a>
-
-                        </li>
-
-                    </ul>
-
-                </nav>
-
-            <?php endif; ?>
+            <?php showPager($paginaActual, $totalPaginas, 'pagina'); ?>
 
         <?php endif; ?>
 

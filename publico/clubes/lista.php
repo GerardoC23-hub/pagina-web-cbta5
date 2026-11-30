@@ -1,6 +1,8 @@
 
 <?php
+require_once __DIR__ . '/../../comun/paginacion.php';
 require_once __DIR__ . '/../../config/conexion.php';
+require_once __DIR__ . '/../../comun/datos-sitio.php';
 
 $base = '../../';
 $pagina = 'clubes';
@@ -329,7 +331,7 @@ require __DIR__ . '/../../comun/encabezado.php';
                             <?php if ($imagenValida): ?>
 
                                 <img
-                                    src="<?= escaparClub($imagen) ?>"
+                                    src="<?= escaparClub($base . $imagen) ?>"
                                     alt="<?= escaparClub($club['nombre']) ?>"
                                     class="card-img-top"
                                     style="height:210px;object-fit:cover"
@@ -371,7 +373,7 @@ require __DIR__ . '/../../comun/encabezado.php';
 
                                     <p class="text-secondary">
 
-                                        <?= escaparClub($club['descripcion']) ?>
+                                        <?= escaparClub(shortText($club['descripcion'])) ?>
 
                                     </p>
 
@@ -379,16 +381,12 @@ require __DIR__ . '/../../comun/encabezado.php';
 
                                 <div class="border-top pt-3 mt-auto">
 
-                                    <p class="small mb-2">
-
-                                        <strong>Horario:</strong>
-
-                                        <?= escaparClub(
-                                            $club['horario']
-                                            ?: 'Por confirmar'
-                                        ) ?>
-
-                                    </p>
+                                    <?php if (!empty($club['horario'])): ?>
+                                        <p class="small mb-2">
+                                            <strong>Horario:</strong>
+                                            <?= escaparClub($club['horario']) ?>
+                                        </p>
+                                    <?php endif; ?>
 
                                     <?php if (!empty($club['responsable'])): ?>
 
@@ -423,65 +421,7 @@ require __DIR__ . '/../../comun/encabezado.php';
 
             <!-- PAGINACIÓN EXCLUSIVA DE CLUBES -->
 
-            <?php if ($totalPaginas > 1): ?>
-
-                <nav class="mt-5"
-                     aria-label="Paginación de clubes">
-
-                    <ul class="pagination
-                               justify-content-center
-                               align-items-center gap-2">
-
-                        <li class="page-item
-                            <?= $paginaActual === 1 ? 'disabled' : '' ?>">
-
-                            <a
-                                class="page-link"
-                                href="<?= escaparClub(
-                                    enlacePaginaClub(
-                                        max(1, $paginaActual - 1),
-                                        $buscar
-                                    )
-                                ) ?>"
-                            >
-                                Anterior
-                            </a>
-
-                        </li>
-
-                        <li class="page-item disabled">
-
-                            <span class="page-link">
-                                Página
-                                <?= $paginaActual ?>
-                                de
-                                <?= $totalPaginas ?>
-                            </span>
-
-                        </li>
-
-                        <li class="page-item
-                            <?= $paginaActual >= $totalPaginas ? 'disabled' : '' ?>">
-
-                            <a
-                                class="page-link"
-                                href="<?= escaparClub(
-                                    enlacePaginaClub(
-                                        min($totalPaginas, $paginaActual + 1),
-                                        $buscar
-                                    )
-                                ) ?>"
-                            >
-                                Siguiente
-                            </a>
-
-                        </li>
-
-                    </ul>
-
-                </nav>
-
-            <?php endif; ?>
+            <?php showPager($paginaActual, $totalPaginas, 'pagina'); ?>
 
         <?php endif; ?>
 

@@ -15,3 +15,6 @@ $sql    = "SELECT id_personal, nombre, cargo, tipo, foto, orden, autorizado
            ORDER BY orden ASC, nombre ASC";
 $people = mysqli_fetch_all(mysqli_query($conexion, $sql), MYSQLI_ASSOC);
 $total  = count($people);
+
+require_once __DIR__ . '/../../comun/paginacion.php';
+[$people, $page, $totalPages] = paginateRows($people);

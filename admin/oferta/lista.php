@@ -1,5 +1,6 @@
 
 <?php
+require_once __DIR__ . '/../../comun/paginacion.php';
 require __DIR__ . '/../../comun/sesion-panel.php';
 panel_require_login();
 
@@ -50,7 +51,7 @@ $paginaActual = filter_input(
 
 $paginaActual = max(1, (int)$paginaActual);
 
-$porPagina = 10;
+$porPagina = 6;
 $total = 0;
 $totalPaginas = 1;
 
@@ -513,82 +514,7 @@ require __DIR__ . '/../../comun/panel-inicio.php';
 
 <!-- PAGINACIÓN -->
 
-<?php if (!$errorConsulta && $totalPaginas > 1): ?>
-
-    <nav
-        class="mt-4"
-        aria-label="Paginación de carreras"
-    >
-
-        <ul class="pagination justify-content-center">
-
-            <!-- ANTERIOR -->
-
-            <li class="page-item
-                <?= $paginaActual <= 1
-                    ? 'disabled'
-                    : '' ?>">
-
-                <a
-                    class="page-link"
-                    href="<?= ofertaHtml(
-                        enlaceOferta(
-                            max(1, $paginaActual - 1),
-                            $buscar,
-                            $estado
-                        )
-                    ) ?>"
-                >
-                    Anterior
-                </a>
-
-            </li>
-
-            <!-- NÚMERO DE PÁGINA -->
-
-            <li class="page-item disabled">
-
-                <span class="page-link">
-
-                    Página
-                    <?= $paginaActual ?>
-                    de
-                    <?= $totalPaginas ?>
-
-                </span>
-
-            </li>
-
-            <!-- SIGUIENTE -->
-
-            <li class="page-item
-                <?= $paginaActual >= $totalPaginas
-                    ? 'disabled'
-                    : '' ?>">
-
-                <a
-                    class="page-link"
-                    href="<?= ofertaHtml(
-                        enlaceOferta(
-                            min(
-                                $totalPaginas,
-                                $paginaActual + 1
-                            ),
-                            $buscar,
-                            $estado
-                        )
-                    ) ?>"
-                >
-                    Siguiente
-                </a>
-
-            </li>
-
-        </ul>
-
-    </nav>
-
-<?php endif; ?>
+<?php if (!$errorConsulta) { showPager($paginaActual, $totalPaginas, 'pagina'); } ?>
 
 <?php
 require __DIR__ . '/../../comun/panel-fin.php';

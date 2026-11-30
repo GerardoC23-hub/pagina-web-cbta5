@@ -35,6 +35,10 @@ mysqli_stmt_execute($stmt);
 $result = mysqli_stmt_get_result($stmt);
 $total  = mysqli_num_rows($result);
 
+require_once __DIR__ . '/../../comun/paginacion.php';
+$rows = mysqli_fetch_all($result, MYSQLI_ASSOC);
+[$rows, $page, $totalPages] = paginateRows($rows);
+
 $badges = ['Nuevo' => 'text-bg-danger', 'En revisión' => 'text-bg-warning', 'Atendido' => 'text-bg-success'];
 
 $base      = '../../';
@@ -88,7 +92,7 @@ require __DIR__ . '/../../comun/panel-inicio.php';
               </tr>
             </thead>
             <tbody>
-<?php while ($row = mysqli_fetch_assoc($result)): ?>
+<?php foreach ($rows as $row): ?>
 <?php
 $record = [
     'id' => $row['id'], 'tipo' => $tab === 'messages' ? 'mensaje' : 'solicitud', 'estado' => $row['estado'], 'nota_interna' => $row['nota_interna'] ?? '',
@@ -115,10 +119,11 @@ $record = [
                   </div>
                 </td>
               </tr>
-<?php endwhile; ?>
+<?php endforeach; ?>
             </tbody>
           </table>
         </div>
+<?php showPager($page, $totalPages); ?>
       </div>
 <?php endif; ?>
 

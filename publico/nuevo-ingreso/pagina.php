@@ -403,13 +403,6 @@ require __DIR__ . '/../../comun/encabezado.php';
 
                     </div>
 
-                <?php else: ?>
-
-                    <p class="text-secondary">
-                        El proceso de inscripción
-                        se publicará próximamente.
-                    </p>
-
                 <?php endif; ?>
 
             </section>
@@ -473,13 +466,6 @@ require __DIR__ . '/../../comun/encabezado.php';
                                         <?php endforeach; ?>
 
                                     </ul>
-
-                                <?php else: ?>
-
-                                    <p class="text-secondary mb-0">
-                                        Los requisitos todavía
-                                        no están disponibles.
-                                    </p>
 
                                 <?php endif; ?>
 
@@ -603,21 +589,6 @@ require __DIR__ . '/../../comun/encabezado.php';
                                 </tbody>
 
                             </table>
-
-                        </div>
-
-                    </div>
-
-                <?php else: ?>
-
-                    <div class="card border-0 shadow-sm">
-
-                        <div class="card-body p-4">
-
-                            <p class="text-secondary mb-0">
-                                Las fechas del proceso
-                                todavía no están disponibles.
-                            </p>
 
                         </div>
 
