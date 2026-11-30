@@ -20,6 +20,25 @@ require __DIR__ . '/../../comun/encabezado.php';
       <h1 class="mb-2">Preguntas frecuentes</h1>
       <p class="lead text-body-secondary mb-4">Respuestas a las dudas más comunes.</p>
 
+      <!-- Filtro por tema -->
+      <form class="row g-3 align-items-end mb-4" method="get" action="pagina.php">
+        <div class="col-sm-7">
+          <label class="form-label" for="topic">Tema</label>
+          <select class="form-select" id="topic" name="topic">
+            <option value="">Todos los temas</option>
+<?php foreach ($topics as $option): ?>
+            <option value="<?= h($option) ?>"<?= $topic === $option ? ' selected' : '' ?>><?= h($option) ?></option>
+<?php endforeach; ?>
+          </select>
+        </div>
+        <div class="col-sm-5 d-flex align-items-center gap-3">
+          <button class="btn btn-primary" type="submit">Filtrar</button>
+          <a class="link-success fw-bold" href="pagina.php">Limpiar filtro</a>
+        </div>
+      </form>
+
+      <p class="small text-body-secondary" role="status"><?= count($faqs) ?> <?= count($faqs) === 1 ? 'pregunta' : 'preguntas' ?></p>
+
       <!-- Preguntas -->
 <?php if ($faqs): ?>
       <div class="accordion" id="faq-list">
@@ -32,12 +51,15 @@ require __DIR__ . '/../../comun/encabezado.php';
           </h2>
           <div class="accordion-collapse collapse" id="faq-<?= $index + 1 ?>" data-bs-parent="#faq-list">
             <div class="accordion-body">
-              <?= h($faq['respuesta']) ?>
+              <span class="badge rounded-pill bg-success-subtle text-success-emphasis mb-2"><?= h($faq['tema']) ?></span>
+              <p class="mb-0"><?= h($faq['respuesta']) ?></p>
             </div>
           </div>
         </div>
 <?php endforeach; ?>
       </div>
+<?php else: ?>
+      <div class="alert alert-info mb-0">No hay preguntas de ese tema.</div>
 <?php endif; ?>
 
       <p class="text-body-secondary mt-4 mb-0">¿No encontraste tu respuesta? Usa los datos de contacto que aparecen al final de la página.</p>

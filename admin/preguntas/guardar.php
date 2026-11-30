@@ -18,7 +18,7 @@ $formPage  = 'formulario.php' . ($isEditing ? '?id=' . (int) $id : '');
 
 // 1. Recibir lo que escribió la persona
 $faq = [];
-foreach (['pregunta', 'respuesta', 'orden'] as $field) {
+foreach (['pregunta', 'tema', 'respuesta', 'orden'] as $field) {
   $faq[$field] = trim($_POST[$field] ?? '');
 }
 $faq['visible'] = isset($_POST['visible']) ? 1 : 0;
@@ -28,6 +28,9 @@ $errors = [];
 
 if (($message = textError($faq['pregunta'], 'la pregunta', 10, 200)) !== '') {
   $errors['pregunta'] = $message;
+}
+if (($message = textError($faq['tema'], 'el tema', 3, 60)) !== '') {
+  $errors['tema'] = $message;
 }
 if (($message = textError($faq['respuesta'], 'la respuesta', 10, 1000)) !== '') {
   $errors['respuesta'] = $message;
@@ -48,11 +51,11 @@ if ($errors) {
 $order = (int) $faq['orden'];
 
 if ($isEditing) {
-  $stmt = mysqli_prepare($conexion, "UPDATE tblweb_preguntas SET pregunta = ?, respuesta = ?, orden = ?, visible = ? WHERE id_pregunta = ?");
-  mysqli_stmt_bind_param($stmt, "ssiii", $faq['pregunta'], $faq['respuesta'], $order, $faq['visible'], $id);
+  $stmt = mysqli_prepare($conexion, "UPDATE tblweb_preguntas SET pregunta = ?, tema = ?, respuesta = ?, orden = ?, visible = ? WHERE id_pregunta = ?");
+  mysqli_stmt_bind_param($stmt, "sssiii", $faq['pregunta'], $faq['tema'], $faq['respuesta'], $order, $faq['visible'], $id);
 } else {
-  $stmt = mysqli_prepare($conexion, "INSERT INTO tblweb_preguntas (pregunta, respuesta, orden, visible) VALUES (?, ?, ?, ?)");
-  mysqli_stmt_bind_param($stmt, "ssii", $faq['pregunta'], $faq['respuesta'], $order, $faq['visible']);
+  $stmt = mysqli_prepare($conexion, "INSERT INTO tblweb_preguntas (pregunta, tema, respuesta, orden, visible) VALUES (?, ?, ?, ?, ?)");
+  mysqli_stmt_bind_param($stmt, "sssii", $faq['pregunta'], $faq['tema'], $faq['respuesta'], $order, $faq['visible']);
 }
 $ok    = mysqli_stmt_execute($stmt);
 $error = mysqli_stmt_error($stmt);

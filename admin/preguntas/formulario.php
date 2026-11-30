@@ -42,6 +42,19 @@ require __DIR__ . '/../../comun/panel-inicio.php';
           <div class="invalid-feedback"><?= e($errors['pregunta'] ?? 'Escribe la pregunta.') ?></div>
         </div>
 
+        <div class="col-md-6">
+          <label class="form-label" for="tema">Tema *</label>
+          <input class="form-control<?= isset($errors['tema']) ? ' is-invalid' : '' ?>" id="tema" name="tema" type="text" list="topics" minlength="3" maxlength="60" pattern=".*\p{L}.*" value="<?= e($faq['tema']) ?>"
+            data-msg-required="Escribe el tema." data-msg-min="El tema debe tener al menos 3 caracteres." data-msg-pattern="El tema debe llevar letras." required>
+          <datalist id="topics">
+<?php foreach ($topics as $topic): ?>
+            <option value="<?= e($topic) ?>"></option>
+<?php endforeach; ?>
+          </datalist>
+          <div class="form-text">Elige uno de la lista o escribe uno nuevo.</div>
+          <div class="invalid-feedback"><?= e($errors['tema'] ?? 'Escribe el tema.') ?></div>
+        </div>
+
         <div class="col-12">
           <label class="form-label" for="respuesta">Respuesta *</label>
           <textarea class="form-control<?= isset($errors['respuesta']) ? ' is-invalid' : '' ?>" id="respuesta" name="respuesta" rows="5" minlength="10" maxlength="1000"

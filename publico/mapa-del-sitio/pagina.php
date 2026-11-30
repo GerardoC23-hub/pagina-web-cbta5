@@ -5,6 +5,9 @@ $title       = 'Mapa del sitio · CBTa No. 5';
 $description = 'Todas las páginas del sitio del CBTa No. 5 en un solo lugar, agrupadas por sección.';
 $styles      = [];
 
+// Datos que muestra la pantalla
+require __DIR__ . '/pagina-datos.php';
+
 require __DIR__ . '/../../comun/cabecera-html.php';
 require __DIR__ . '/../../comun/encabezado.php';
 ?>
@@ -26,14 +29,27 @@ require __DIR__ . '/../../comun/encabezado.php';
             <li><a href="<?= $base ?>index.php">Inicio</a></li>
             <li><a href="<?= $base ?>publico/nuevo-ingreso/pagina.php">Nuevo ingreso</a></li>
             <li><a href="<?= $base ?>publico/documentos/pagina.php">Documentos</a></li>
-            <li><a href="<?= $base ?>publico/noticias/lista.php">Noticias y avisos</a></li>
+            <li>
+              <a href="<?= $base ?>publico/noticias/lista.php">Noticias y avisos</a>
+<?php if ($latestNews): ?>
+              <ul>
+<?php foreach ($latestNews as $item): ?>
+                <li><a href="<?= $base ?>publico/noticias/detalle.php?id=<?= (int) $item['id_publicacion'] ?>"><?= h($item['titulo']) ?></a></li>
+<?php endforeach; ?>
+              </ul>
+<?php endif; ?>
+            </li>
           </ul>
         </section>
 
         <section class="col" aria-labelledby="map-nosotros">
           <h2 class="h4" id="map-nosotros">Nosotros</h2>
           <ul class="mb-0">
-            <li><a href="<?= $base ?>publico/nosotros/pagina.php">Misión, visión e historia</a></li>
+<?php foreach (['mision', 'vision', 'valores', 'historia'] as $key): ?>
+<?php if (isset($aboutTitles[$key])): ?>
+            <li><a href="<?= $base ?>publico/nosotros/<?= $key ?>.php"><?= h($aboutTitles[$key]) ?></a></li>
+<?php endif; ?>
+<?php endforeach; ?>
             <li><a href="<?= $base ?>publico/personal/pagina.php">Personal y directorio</a></li>
           </ul>
         </section>
@@ -69,9 +85,11 @@ require __DIR__ . '/../../comun/encabezado.php';
           <h2 class="h4" id="map-info">Información del sitio</h2>
           <ul class="mb-0">
             <li><a href="<?= $base ?>publico/preguntas/pagina.php">Preguntas frecuentes</a></li>
-            <li><a href="<?= $base ?>publico/legales/privacidad.php">Aviso de privacidad</a></li>
-            <li><a href="<?= $base ?>publico/legales/terminos.php">Términos y condiciones</a></li>
-            <li><a href="<?= $base ?>publico/legales/accesibilidad.php">Accesibilidad</a></li>
+<?php foreach (['legal_privacidad' => 'privacidad', 'legal_terminos' => 'terminos', 'legal_accesibilidad' => 'accesibilidad'] as $key => $file): ?>
+<?php if (isset($legalTitles[$key])): ?>
+            <li><a href="<?= $base ?>publico/legales/<?= $file ?>.php"><?= h($legalTitles[$key]) ?></a></li>
+<?php endif; ?>
+<?php endforeach; ?>
             <li><a href="<?= $base ?>publico/mapa-del-sitio/pagina.php">Mapa del sitio</a></li>
           </ul>
         </section>

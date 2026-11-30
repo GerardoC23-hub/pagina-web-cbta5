@@ -30,10 +30,13 @@ $base   = $base ?? '';
           </li>
 
           <li class="nav-item dropdown">
-            <a class="nav-link text-white fw-semibold py-3 dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Nosotros</a>
+            <a class="nav-link text-white fw-semibold py-3 dropdown-toggle<?= in_array($pagina, ['mision', 'vision', 'valores', 'historia', 'personal'], true) ? ' active' : '' ?>" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Nosotros</a>
             <ul class="dropdown-menu">
-              <li><a class="dropdown-item py-2 ps-4 ps-xl-3" href="<?= $base ?>publico/nosotros/pagina.php">Misión, visión e historia</a></li>
-              <li><a class="dropdown-item py-2 ps-4 ps-xl-3" href="<?= $base ?>publico/personal/pagina.php">Personal y directorio</a></li>
+              <li><a class="dropdown-item py-2 ps-4 ps-xl-3<?= $pagina === 'mision' ? ' active' : '' ?>" href="<?= $base ?>publico/nosotros/mision.php">Misión</a></li>
+              <li><a class="dropdown-item py-2 ps-4 ps-xl-3<?= $pagina === 'vision' ? ' active' : '' ?>" href="<?= $base ?>publico/nosotros/vision.php">Visión</a></li>
+              <li><a class="dropdown-item py-2 ps-4 ps-xl-3<?= $pagina === 'valores' ? ' active' : '' ?>" href="<?= $base ?>publico/nosotros/valores.php">Valores</a></li>
+              <li><a class="dropdown-item py-2 ps-4 ps-xl-3<?= $pagina === 'historia' ? ' active' : '' ?>" href="<?= $base ?>publico/nosotros/historia.php">Historia</a></li>
+              <li><a class="dropdown-item py-2 ps-4 ps-xl-3<?= $pagina === 'personal' ? ' active' : '' ?>" href="<?= $base ?>publico/personal/pagina.php">Personal y directorio</a></li>
             </ul>
           </li>
 
