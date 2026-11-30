@@ -7,6 +7,9 @@ $user = 'TU_USUARIO';
 $pass = 'TU_CONTRASEÑA';
 $db   = 'u408544566_proyecto_cbta5';
 
+// Los errores de MySQL no lanzan excepciones: cada consulta se revisa con un if
+mysqli_report(MYSQLI_REPORT_OFF);
+
 $conexion = mysqli_connect($host, $user, $pass, $db);
 
 if (!$conexion) {
@@ -16,5 +19,6 @@ if (!$conexion) {
 
 mysqli_set_charset($conexion, 'utf8mb4');
 
-// Que los errores de MySQL lancen excepciones (así los try/catch de los formularios los atrapan)
-mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
+// Hora de México (Ciudad de México, UTC-6): PHP y MySQL usan la misma hora al guardar fechas
+date_default_timezone_set('America/Mexico_City');
+mysqli_query($conexion, "SET time_zone = '-06:00'");

@@ -1,0 +1,15 @@
+/* Pantallas de acceso de alumnos (login, recuperar, nueva contraseña, primer acceso) */
+.auth-side { position: relative; overflow: hidden; background: var(--green-dark); }
+.auth-side > * { position: relative; z-index: 1; }
+.auth-side::after { content: ""; position: absolute; right: -90px; bottom: -90px; width: 320px; height: 320px; border-radius: 50%; border: 44px solid rgba(230, 209, 148, .09); }
+.auth-side-icon { width: 68px; height: 68px; }
+.auth-side-text { color: var(--gold-light); }
+.auth-side-check { width: 26px; height: 26px; background: var(--gold); }
+.auth-form { max-width: 440px; }
+.password-rules li::before { content: ""; display: inline-block; width: 18px; height: 18px; margin-right: .6rem; vertical-align: -3px; border: 2px solid #8b9196; border-radius: 50%; }
+.password-rules li.is-met::before { background: var(--green); border-color: var(--green); }
+.bg-green-dark { background: var(--green-dark); }
+/* El pie de página trae margen arriba; aquí se quita para que el panel verde toque el footer */
+.auth-main + footer { margin-top: 0 !important; }
+.text-gold-light { color: var(--gold-light); }
+.toast-student { border-left: 6px solid var(--green); }

@@ -1,0 +1,22 @@
+# Seguridad del sitio (Apache / LiteSpeed).
+
+# No mostrar el contenido de las carpetas
+Options -Indexes
+
+# Archivos que solo usa el código por dentro: no se abren por URL
+<FilesMatch "(-datos\.php|^limites\.php|\.(sql|md|log|tgz|bak|example\.php))$">
+  Require all denied
+</FilesMatch>
+
+# Archivos y carpetas ocultos (.git, .env, .gitignore...)
+RedirectMatch 404 /\.(git|env|vscode|idea)
+<FilesMatch "^\.(?!htaccess$)">
+  Require all denied
+</FilesMatch>
+
+# Cabeceras de seguridad
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
