@@ -24,3 +24,6 @@ foreach ($products as &$product) {
 unset($product);
 
 $total = count($products);
+
+require_once __DIR__ . '/../../comun/paginacion.php';
+[$products, $page, $totalPages] = paginateRows($products);

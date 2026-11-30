@@ -19,4 +19,7 @@ $slides = mysqli_fetch_all(mysqli_query($conexion, $sql), MYSQLI_ASSOC);
 
 // 2. Datos para mostrar la lista
 $total = count($slides);
+
+require_once __DIR__ . '/../../comun/paginacion.php';
+[$slides, $page, $totalPages] = paginateRows($slides);
 $today = date('Y-m-d');

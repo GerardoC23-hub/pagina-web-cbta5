@@ -14,7 +14,7 @@ $slides    = mysqli_fetch_all(mysqli_query($conexion, $sql), MYSQLI_ASSOC);
 
 // 2. Oferta educativa: las primeras 4 carreras activas
 $careers = mysqli_fetch_all(mysqli_query($conexion,
-  "SELECT nombre, descripcion FROM tblweb_carreras WHERE activa = 1 ORDER BY orden, nombre LIMIT 4"), MYSQLI_ASSOC);
+  "SELECT nombre, descripcion FROM tblweb_carreras WHERE activa = 1 ORDER BY orden, nombre LIMIT 6"), MYSQLI_ASSOC);
 
 // 3. Nuevo ingreso: pasos (un renglón «Título: texto» por paso) y nota para aspirantes
 $admission = [];
@@ -32,10 +32,10 @@ foreach (preg_split('/\R/', $admission['ingreso_proceso'] ?? '', -1, PREG_SPLIT_
 $news = mysqli_fetch_all(mysqli_query($conexion,
   "SELECT titulo, resumen, categoria, imagen, fecha_publicacion FROM tblweb_publicaciones
      WHERE estado = 'Publicada' AND solo_alumnos = 0 AND fecha_publicacion <= CURDATE()
-     ORDER BY fecha_publicacion DESC, id_publicacion DESC LIMIT 3"), MYSQLI_ASSOC);
+     ORDER BY fecha_publicacion DESC, id_publicacion DESC LIMIT 6"), MYSQLI_ASSOC);
 $newsBadges = ['Noticia' => 'bg-secondary-subtle text-secondary-emphasis', 'Aviso' => 'bg-warning-subtle text-warning-emphasis',
                'Evento' => 'bg-info-subtle text-info-emphasis', 'Logro' => 'bg-success-subtle text-success-emphasis'];
 
 // 5. Vida estudiantil: 3 clubes, actividades o servicios visibles
 $activities = mysqli_fetch_all(mysqli_query($conexion,
-  "SELECT nombre, tipo, descripcion, imagen FROM tblweb_actividades WHERE visible = 1 ORDER BY orden, id_actividad LIMIT 3"), MYSQLI_ASSOC);
+  "SELECT nombre, tipo, descripcion, imagen FROM tblweb_actividades WHERE visible = 1 ORDER BY orden, id_actividad LIMIT 6"), MYSQLI_ASSOC);

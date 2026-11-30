@@ -7,7 +7,7 @@
     <img src="<?= $base ?>assets/img/icons/calendar.svg" width="14" height="14" alt="">Servicio
   </span>
   <h2 class="card-title h5 fw-bold mt-2 mb-2"><a class="stretched-link text-reset text-decoration-none" href="<?= $base ?>publico/servicios/detalle.php?id=<?= (int) $service['id_actividad'] ?>"><?= h($service['nombre']) ?></a></h2>
-  <p class="card-text text-body-secondary mb-2"><?= h($service['descripcion']) ?></p>
+  <p class="card-text text-body-secondary mb-2"><?= h(shortText($service['descripcion'])) ?></p>
   <?php if ($service['horario']): ?>
     <p class="small d-flex gap-2 mb-3">
       <svg class="flex-shrink-0 mt-1" xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true">
@@ -16,6 +16,9 @@
       </svg>
       <span><?= h($service['horario']) ?></span>
     </p>
+  <?php endif; ?>
+  <?php if (!empty($service['responsable'])): ?>
+    <p class="small text-body-secondary mb-3"><strong>Responsable:</strong> <?= h($service['responsable']) ?></p>
   <?php endif; ?>
   <span class="card-link mt-auto fw-bold text-success" aria-hidden="true">Ver detalle</span>
 </article>

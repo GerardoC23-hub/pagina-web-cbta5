@@ -1,356 +1,100 @@
-
 <?php
-// Pantalla pública: Detalle de club
-// CBTa No. 5 - Prototipo visual
-
-$base = '../../';
+$base   = '../../';
 $pagina = 'clubes';
-$title = 'Club de reforestación | CBTa No. 5';
-$description = 'Información del club de reforestación del CBTa No. 5.';
+$styles = [];
+
+// Datos que muestra la pantalla
+require __DIR__ . '/detalle-datos.php';
+require_once __DIR__ . '/../../comun/detalle-texto.php';
+
+if ($item === null) {
+    http_response_code(404);
+    $title = 'Club no encontrado · CBTa No. 5';
+} else {
+    $title       = $item['nombre'] . ' · CBTa No. 5';
+    $description = (string) $item['descripcion'];
+}
 
 require __DIR__ . '/../../comun/cabecera-html.php';
 require __DIR__ . '/../../comun/encabezado.php';
 ?>
 
 <main id="principal" class="bg-body-tertiary">
-
-    <!-- ENCABEZADO DE LA PÁGINA -->
-    <section class="bg-success-subtle py-5">
-        <div class="container">
-
-            <nav aria-label="Ruta de navegación">
-                <ol class="breadcrumb mb-4">
-                    <li class="breadcrumb-item">
-                        <a href="../../index.php" class="link-success">
-                            Inicio
-                        </a>
-                    </li>
-
-                    <li class="breadcrumb-item">
-                        <a href="lista.php" class="link-success">
-                            Clubes y actividades
-                        </a>
-                    </li>
-
-                    <li class="breadcrumb-item active"
-                        aria-current="page">
-                        Detalle de club
-                    </li>
-                </ol>
-            </nav>
-
-            <span class="badge bg-success mb-3">
-                Club escolar
-            </span>
-
-            <h1 class="display-5 fw-bold mb-3">
-                Club de reforestación
-            </h1>
-
-            <p class="lead text-secondary mb-0">
-                Conoce las actividades, objetivos y requisitos
-                de participación del club de reforestación
-                del CBTa No. 5.
-            </p>
-
-        </div>
-    </section>
-
-    <!-- CONTENIDO PRINCIPAL -->
-    <div class="container py-5">
-
-        <div class="row g-4">
-
-            <!-- INFORMACIÓN DEL CLUB -->
-            <div class="col-lg-8">
-
-                <!-- DESCRIPCIÓN -->
-                <section class="card border-0 shadow-sm mb-4">
-
-                    <div class="card-body p-4">
-
-                        <h2 class="h4 fw-bold mb-3">
-                            Acerca del club
-                        </h2>
-
-                        <p class="text-secondary">
-                            El club de reforestación es un espacio
-                            donde los estudiantes pueden participar
-                            en actividades relacionadas con el
-                            cuidado del medio ambiente.
-                        </p>
-
-                        <p class="text-secondary mb-0">
-                            Su propósito es promover la responsabilidad
-                            ambiental, el trabajo en equipo y la
-                            participación de los alumnos en proyectos
-                            que contribuyan al cuidado de las
-                            áreas verdes de la institución.
-                        </p>
-
-                    </div>
-                </section>
-
-                <!-- ACTIVIDADES -->
-                <section class="card border-0 shadow-sm mb-4">
-
-                    <div class="card-body p-4">
-
-                        <h2 class="h4 fw-bold mb-3">
-                            Actividades del club
-                        </h2>
-
-                        <p class="text-secondary">
-                            Entre las actividades que pueden
-                            realizarse se encuentran:
-                        </p>
-
-                        <ul class="list-group list-group-flush">
-
-                            <li class="list-group-item px-0 py-3">
-                                Jornadas de reforestación.
-                            </li>
-
-                            <li class="list-group-item px-0 py-3">
-                                Limpieza y mantenimiento
-                                de áreas verdes.
-                            </li>
-
-                            <li class="list-group-item px-0 py-3">
-                                Cuidado de árboles y plantas.
-                            </li>
-
-                            <li class="list-group-item px-0 py-3">
-                                Actividades de educación ambiental.
-                            </li>
-
-                            <li class="list-group-item px-0 py-3">
-                                Participación en proyectos ecológicos.
-                            </li>
-
-                        </ul>
-
-                    </div>
-                </section>
-
-                <!-- OBJETIVO -->
-                <section class="card border-0 shadow-sm mb-4">
-
-                    <div class="card-body p-4">
-
-                        <h2 class="h4 fw-bold mb-3">
-                            Objetivo del club
-                        </h2>
-
-                        <p class="text-secondary mb-0">
-                            Fomentar en los estudiantes la importancia
-                            de proteger el medio ambiente mediante
-                            acciones de conservación, reforestación
-                            y aprovechamiento responsable
-                            de los recursos naturales.
-                        </p>
-
-                    </div>
-                </section>
-
-                <!-- REQUISITOS -->
-                <section class="card border-0 shadow-sm mb-4">
-
-                    <div class="card-body p-4">
-
-                        <h2 class="h4 fw-bold mb-3">
-                            Requisitos para participar
-                        </h2>
-
-                        <p class="text-secondary">
-                            Los requisitos propuestos para formar
-                            parte del club son:
-                        </p>
-
-                        <ul class="list-group list-group-flush">
-
-                            <li class="list-group-item px-0 py-3">
-                                Ser estudiante del CBTa No. 5.
-                            </li>
-
-                            <li class="list-group-item px-0 py-3">
-                                Tener interés por el cuidado
-                                del medio ambiente.
-                            </li>
-
-                            <li class="list-group-item px-0 py-3">
-                                Mostrar disposición para participar
-                                en las actividades.
-                            </li>
-
-                            <li class="list-group-item px-0 py-3">
-                                Respetar las indicaciones
-                                de los responsables del club.
-                            </li>
-
-                        </ul>
-
-                        <p class="small text-secondary mt-3 mb-0">
-                            Requisitos de ejemplo sujetos
-                            a confirmación del plantel.
-                        </p>
-
-                    </div>
-                </section>
-
-                <!-- BOTÓN PARA REGRESAR -->
-                <div class="mt-4">
-
-                    <a href="lista.php"
-                       class="btn btn-outline-primary">
-                        ← Volver a clubes y actividades
-                    </a>
-
-                </div>
-
-            </div>
-
-            <!-- PANEL LATERAL -->
-            <div class="col-lg-4">
-
-                <aside class="card border-0 shadow-sm mb-4">
-
-                    <div class="card-header bg-primary text-white p-4">
-
-                        <h2 class="h5 fw-bold mb-0">
-                            Información del club
-                        </h2>
-
-                    </div>
-
-                    <div class="card-body p-4">
-
-                        <!-- NOMBRE -->
-                        <div class="mb-3 pb-3 border-bottom">
-
-                            <p class="small text-secondary fw-bold mb-1">
-                                Nombre
-                            </p>
-
-                            <p class="mb-0">
-                                Club de reforestación
-                            </p>
-
-                        </div>
-
-                        <!-- CATEGORÍA -->
-                        <div class="mb-3 pb-3 border-bottom">
-
-                            <p class="small text-secondary fw-bold mb-1">
-                                Categoría
-                            </p>
-
-                            <p class="mb-0">
-                                Medio ambiente
-                            </p>
-
-                        </div>
-
-                        <!-- HORARIO -->
-                        <div class="mb-3 pb-3 border-bottom">
-
-                            <p class="small text-secondary fw-bold mb-1">
-                                Horario
-                            </p>
-
-                            <p class="mb-0">
-                                Lunes a viernes
-                                <br>
-                                14:00 a 15:30 h
-                            </p>
-
-                            <small class="text-secondary">
-                                Horario de demostración
-                            </small>
-
-                        </div>
-
-                        <!-- UBICACIÓN -->
-                        <div class="mb-3 pb-3 border-bottom">
-
-                            <p class="small text-secondary fw-bold mb-1">
-                                Ubicación
-                            </p>
-
-                            <p class="mb-0">
-                                Instalaciones del CBTa No. 5
-                            </p>
-
-                        </div>
-
-                        <!-- RESPONSABLE -->
-                        <div class="mb-3 pb-3 border-bottom">
-
-                            <p class="small text-secondary fw-bold mb-1">
-                                Responsable
-                            </p>
-
-                            <p class="mb-0">
-                                Por confirmar
-                            </p>
-
-                        </div>
-
-                        <!-- DISPONIBILIDAD -->
-                        <div>
-
-                            <p class="small text-secondary fw-bold mb-1">
-                                Disponibilidad
-                            </p>
-
-                            <p class="mb-0">
-                                Consultar con el personal escolar.
-                            </p>
-
-                        </div>
-
-                    </div>
-                </aside>
-
-                <!-- TARJETA INFORMATIVA -->
-                <section class="card border-0 bg-success-subtle">
-
-                    <div class="card-body p-4">
-
-                        <h2 class="h5 fw-bold mb-3">
-                            ¿Quieres participar?
-                        </h2>
-
-                        <p class="text-secondary">
-                            Si te interesa formar parte del club,
-                            acércate al personal responsable
-                            para conocer los horarios
-                            y requisitos disponibles.
-                        </p>
-
-                        <!-- BOTÓN SOLO VISUAL -->
-                        <span class="btn btn-primary">
-                            Solicitar información
-                        </span>
-
-                    </div>
-                </section>
-
-            </div>
-
-        </div>
-
-        <p class="text-secondary small mt-5">
-            Nota: los horarios, requisitos y actividades
-            mostrados son datos de ejemplo para el
-            prototipo académico.
-        </p>
+  <div class="container py-4">
+
+    <nav aria-label="Ruta de navegación">
+      <ol class="breadcrumb small mb-3">
+        <li class="breadcrumb-item"><a href="../../index.php" class="link-success">Inicio</a></li>
+        <li class="breadcrumb-item"><a href="lista.php" class="link-success">Clubes escolares</a></li>
+<?php if ($item !== null): ?>
+        <li class="breadcrumb-item active" aria-current="page"><?= h($item['nombre']) ?></li>
+<?php endif; ?>
+      </ol>
+    </nav>
+
+<?php if ($item === null): ?>
+    <h1 class="h2">Club no encontrado</h1>
+    <p class="lead text-body-secondary">El club no existe o ya no está disponible.</p>
+    <a class="btn btn-outline-success" href="lista.php">← Volver a clubes</a>
+<?php else: ?>
+    <div class="row g-4">
+
+      <div class="col-lg-8">
+        <span class="badge bg-success mb-2">Club escolar</span>
+        <h1 class="h2 fw-bold mb-3"><?= h($item['nombre']) ?></h1>
+
+<?php if ($item['imagen']): ?>
+        <img class="photo mb-2" src="<?= h(siteFile($item['imagen'], $base)) ?>" width="640" height="360" alt="<?= h($item['nombre']) ?>">
+<?php if ($item['imagen_credito']): ?>
+        <p class="small text-body-secondary mb-3">Foto: <?= h($item['imagen_credito']) ?></p>
+<?php endif; ?>
+<?php endif; ?>
+
+        <p class="fs-5 text-body-secondary"><?= h($item['descripcion']) ?></p>
+<?php if ($item['detalle']): ?>
+        <?php showDetailText($item['detalle']); ?>
+<?php endif; ?>
+
+        <a class="btn btn-outline-success" href="lista.php">← Volver a clubes</a>
+      </div>
+
+      <div class="col-lg-4">
+        <aside class="card p-3" aria-label="Datos de club">
+<?php if ($item['fecha_evento']): ?>
+          <p class="small text-secondary fw-bold mb-1">Fecha</p>
+          <p class="mb-3"><?= h(date('d/m/Y', strtotime($item['fecha_evento']))) ?></p>
+<?php endif; ?>
+<?php if ($item['horario']): ?>
+          <p class="small text-secondary fw-bold mb-1">Horario</p>
+          <p class="mb-3"><?= h($item['horario']) ?></p>
+<?php endif; ?>
+<?php if ($item['responsable']): ?>
+          <p class="small text-secondary fw-bold mb-1">Responsable</p>
+          <p class="mb-0"><?= h($item['responsable']) ?></p>
+<?php endif; ?>
+        </aside>
+      </div>
 
     </div>
 
+<?php if ($others): ?>
+    <section class="mt-5" aria-labelledby="related-title">
+      <h2 class="h4 mb-3" id="related-title">Otros clubes</h2>
+      <ul class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-3 list-unstyled mb-0">
+<?php foreach ($others as $other): ?>
+        <li class="col">
+          <article class="card card-hover h-100 p-3">
+            <h3 class="h6 fw-bold mb-2"><a class="stretched-link text-reset text-decoration-none" href="detalle.php?id=<?= (int) $other['id_actividad'] ?>"><?= h($other['nombre']) ?></a></h3>
+            <p class="small text-body-secondary mb-0"><?= h(shortText($other['descripcion'])) ?></p>
+          </article>
+        </li>
+<?php endforeach; ?>
+      </ul>
+    </section>
+<?php endif; ?>
+<?php endif; ?>
+
+  </div>
 </main>
 
-<!-- PIE DE PÁGINA DEL REPOSITORIO -->
-<?php
-require __DIR__ . '/../../comun/pie.php';
-?>
+<?php require __DIR__ . '/../../comun/pie.php'; ?>

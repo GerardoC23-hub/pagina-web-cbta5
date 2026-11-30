@@ -32,9 +32,7 @@ require __DIR__ . '/../../comun/encabezado.php';
 <?php endif; ?>
     </div>
 
-<?php if ($total === 0): ?>
-    <div class="alert alert-info mt-4" role="status">Todavía no hay fotos ni videos publicados. Vuelve pronto.</div>
-<?php else: ?>
+<?php if ($total > 0): ?>
     <p class="small text-body-secondary my-3" aria-live="polite"><?= $total ?> <?= $total === 1 ? 'elemento' : 'elementos' ?></p>
 
     <ul class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-4 list-unstyled">
@@ -76,11 +74,14 @@ $badge = $item['album'] ? $badgeClasses[$item['id_album'] % count($badgeClasses)
 <?php if ($item['descripcion']): ?>
         <p class="card-text text-body-secondary mb-3"><?= h($item['descripcion']) ?></p>
 <?php endif; ?>
-        <p class="small text-body-secondary mt-auto mb-0">Crédito: <?= h($item['credito'] ?: 'Por confirmar') ?></p>
+        <?php if ($item['credito']): ?>
+        <p class="small text-body-secondary mt-auto mb-0">Crédito: <?= h($item['credito']) ?></p>
+        <?php endif; ?>
       </article>
       </li>
 <?php endforeach; ?>
     </ul>
+    <?php showPager($page, $totalPages); ?>
 <?php endif; ?>
   </div>
 </main>

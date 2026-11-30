@@ -10,6 +10,21 @@ function h(?string $text): string
   return htmlspecialchars((string) $text, ENT_QUOTES, 'UTF-8');
 }
 
+// Recorta un texto largo para las tarjetas: corta en una palabra completa y agrega "…"
+function shortText(?string $text, int $max = 110): string
+{
+  $text = trim((string) $text);
+  if (mb_strlen($text) <= $max) {
+    return $text;
+  }
+  $cut   = mb_substr($text, 0, $max);
+  $space = mb_strrpos($cut, ' ');
+  if ($space !== false && $space > $max / 2) {
+    $cut = mb_substr($cut, 0, $space);
+  }
+  return rtrim($cut, " ,.;:-") . '…';
+}
+
 // Valores de una columna ENUM (por ejemplo los asuntos de contacto): se leen de la base de datos
 function enumValues(mysqli $conexion, string $table, string $column): array
 {

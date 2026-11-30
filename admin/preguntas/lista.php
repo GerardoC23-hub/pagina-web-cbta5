@@ -63,6 +63,7 @@ require __DIR__ . '/../../comun/panel-inicio.php';
             </tbody>
           </table>
         </div>
+<?php showPager($page, $totalPages); ?>
       </div>
 <?php else: ?>
       <div class="alert alert-info" role="status">Todavía no hay preguntas. Usa «Agregar pregunta» para crear la primera.</div>

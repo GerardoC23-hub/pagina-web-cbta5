@@ -79,6 +79,7 @@ require __DIR__ . '/../../comun/encabezado.php';
         </article>
 <?php endforeach; ?>
       </div>
+      <?php showPager($page, $totalPages); ?>
 <?php endif; ?>
 
     </div>

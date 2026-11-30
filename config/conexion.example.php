@@ -18,3 +18,7 @@ if (!$conexion) {
 }
 
 mysqli_set_charset($conexion, 'utf8mb4');
+
+// Hora de México (Ciudad de México, UTC-6): PHP y MySQL usan la misma hora al guardar fechas
+date_default_timezone_set('America/Mexico_City');
+mysqli_query($conexion, "SET time_zone = '-06:00'");

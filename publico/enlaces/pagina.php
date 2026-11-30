@@ -20,9 +20,7 @@ require __DIR__ . '/../../comun/encabezado.php';
     <p class="lead text-body-secondary mb-0">Hipervínculos oficiales y fuentes de la información de este sitio.</p>
 
     <section class="section pb-0" aria-label="Enlaces">
-<?php if (!$links): ?>
-      <div class="alert alert-info mb-0">Todavía no hay enlaces publicados. Vuelve pronto.</div>
-<?php else: ?>
+<?php if ($links): ?>
       <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
 <?php foreach ($links as $link): ?>
         <div class="col">
@@ -36,6 +34,7 @@ require __DIR__ . '/../../comun/encabezado.php';
         </div>
 <?php endforeach; ?>
       </div>
+      <?php showPager($page, $totalPages); ?>
 <?php endif; ?>
     </section>
 

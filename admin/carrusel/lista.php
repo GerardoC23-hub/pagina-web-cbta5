@@ -81,6 +81,7 @@ require __DIR__ . '/../../comun/panel-inicio.php';
         </tbody>
       </table>
     </div>
+<?php showPager($page, $totalPages); ?>
   </div>
 <?php else: ?>
   <div class="alert alert-info" role="status">Todavía no hay slides. Usa «Agregar slide» para crear el primero; mientras tanto el inicio no muestra carrusel.</div>

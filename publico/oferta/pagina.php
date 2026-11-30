@@ -1,6 +1,8 @@
 
 <?php
+require_once __DIR__ . '/../../comun/paginacion.php';
 require_once __DIR__ . '/../../config/conexion.php';
+require_once __DIR__ . '/../../comun/datos-sitio.php';
 
 // CONFIGURACIÓN GENERAL
 
@@ -64,7 +66,7 @@ $paginaActual = max(
     (int)filter_input(INPUT_GET, 'pagina', FILTER_VALIDATE_INT)
 );
 
-$porPagina = 12;
+$porPagina = 6;
 $total = 0;
 $totalPaginas = 1;
 
@@ -616,7 +618,7 @@ require __DIR__ . '/../../comun/encabezado.php';
                                         <p class="text-secondary">
 
                                             <?= ofertaPublicaHtml(
-                                                $item['descripcion']
+                                                shortText($item['descripcion'])
                                             ) ?>
 
                                         </p>
@@ -642,59 +644,7 @@ require __DIR__ . '/../../comun/encabezado.php';
 
                 <!-- PAGINACIÓN -->
 
-                <?php if ($totalPaginas > 1): ?>
-
-                    <nav class="mt-5"
-                         aria-label="Paginación de carreras">
-
-                        <ul class="pagination justify-content-center gap-2">
-
-                            <li class="page-item <?= $paginaActual <= 1 ? 'disabled' : '' ?>">
-
-                                <a
-                                    class="page-link"
-                                    href="<?= ofertaPublicaHtml(
-                                        'pagina.php?' . http_build_query([
-                                            'buscar' => $buscar,
-                                            'pagina' => max(1, $paginaActual - 1)
-                                        ])
-                                    ) ?>"
-                                >
-                                    Anterior
-                                </a>
-
-                            </li>
-
-                            <li class="page-item disabled">
-
-                                <span class="page-link">
-                                    Página <?= $paginaActual ?>
-                                    de <?= $totalPaginas ?>
-                                </span>
-
-                            </li>
-
-                            <li class="page-item <?= $paginaActual >= $totalPaginas ? 'disabled' : '' ?>">
-
-                                <a
-                                    class="page-link"
-                                    href="<?= ofertaPublicaHtml(
-                                        'pagina.php?' . http_build_query([
-                                            'buscar' => $buscar,
-                                            'pagina' => min($totalPaginas, $paginaActual + 1)
-                                        ])
-                                    ) ?>"
-                                >
-                                    Siguiente
-                                </a>
-
-                            </li>
-
-                        </ul>
-
-                    </nav>
-
-                <?php endif; ?>
+                <?php showPager($paginaActual, $totalPaginas, 'pagina'); ?>
 
             <?php endif; ?>
 

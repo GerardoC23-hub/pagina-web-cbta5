@@ -6,6 +6,7 @@ $description = 'Trámites y apoyos que ofrece el CBTa No. 5 de Huejutla de Reyes
 $styles      = [];
 
 // Datos que muestra la pantalla
+require_once __DIR__ . '/../../comun/paginacion.php';
 require __DIR__ . '/lista-datos.php';
 
 require __DIR__ . '/../../comun/cabecera-html.php';
@@ -20,16 +21,16 @@ require __DIR__ . '/../../comun/encabezado.php';
       <p class="lead fs-5 fw-normal text-body-secondary mt-2 mb-0">Trámites y apoyos que ofrece el plantel a su comunidad.</p>
     </div>
 
-<?php if (!$services): ?>
-    <div class="alert alert-info mt-4">Todavía no hay servicios publicados.</div>
-<?php else: ?>
-    <ul class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-4 list-unstyled mt-1">
+<?php if ($services): ?>
+    <ul class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4 list-unstyled mt-1">
 <?php foreach ($services as $service): ?>
       <li class="col">
 <?php require __DIR__ . '/../../comun/tarjeta-servicio.php'; ?>
       </li>
 <?php endforeach; ?>
     </ul>
+
+<?php showPager($page, $totalPages); ?>
 <?php endif; ?>
 
   </div>

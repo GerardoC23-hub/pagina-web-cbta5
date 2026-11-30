@@ -13,3 +13,6 @@ require_once __DIR__ . '/../../config/conexion.php';
 $sql   = "SELECT id_pregunta, pregunta, respuesta, orden, visible FROM tblweb_preguntas ORDER BY orden, id_pregunta";
 $faqs  = mysqli_fetch_all(mysqli_query($conexion, $sql), MYSQLI_ASSOC);
 $total = count($faqs);
+
+require_once __DIR__ . '/../../comun/paginacion.php';
+[$faqs, $page, $totalPages] = paginateRows($faqs);

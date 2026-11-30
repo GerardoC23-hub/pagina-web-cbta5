@@ -1,6 +1,8 @@
 
 <?php
+require_once __DIR__ . '/../../comun/paginacion.php';
 require_once __DIR__ . '/../../config/conexion.php';
+require_once __DIR__ . '/../../comun/datos-sitio.php';
 
 $base = '../../';
 $pagina = 'actividades';
@@ -331,7 +333,7 @@ require __DIR__ . '/../../comun/encabezado.php';
                             <?php if ($imagenValida): ?>
 
                                 <img
-                                    src="<?= escaparActividad($imagen) ?>"
+                                    src="<?= escaparActividad($base . $imagen) ?>"
                                     alt="<?= escaparActividad($actividad['nombre']) ?>"
                                     class="card-img-top"
                                     style="height:210px;object-fit:cover"
@@ -375,7 +377,7 @@ require __DIR__ . '/../../comun/encabezado.php';
                                     <p class="text-secondary">
 
                                         <?= escaparActividad(
-                                            $actividad['descripcion']
+                                            shortText($actividad['descripcion'])
                                         ) ?>
 
                                     </p>
@@ -401,16 +403,12 @@ require __DIR__ . '/../../comun/encabezado.php';
 
                                     <?php endif; ?>
 
-                                    <p class="small mb-2">
-
-                                        <strong>Horario:</strong>
-
-                                        <?= escaparActividad(
-                                            $actividad['horario']
-                                            ?: 'Por confirmar'
-                                        ) ?>
-
-                                    </p>
+                                    <?php if (!empty($actividad['horario'])): ?>
+                                        <p class="small mb-2">
+                                            <strong>Horario:</strong>
+                                            <?= escaparActividad($actividad['horario']) ?>
+                                        </p>
+                                    <?php endif; ?>
 
                                     <?php if (!empty($actividad['responsable'])): ?>
 
@@ -447,66 +445,7 @@ require __DIR__ . '/../../comun/encabezado.php';
 
             <!-- PAGINACIÓN DE ACTIVIDADES -->
 
-            <?php if ($totalPaginas > 1): ?>
-
-                <nav class="mt-5"
-                     aria-label="Paginación de actividades">
-
-                    <ul class="pagination justify-content-center gap-2">
-
-                        <li class="page-item
-                            <?= $paginaActual === 1 ? 'disabled' : '' ?>">
-
-                            <a
-                                class="page-link"
-                                href="<?= escaparActividad(
-                                    enlacePaginaActividad(
-                                        max(1, $paginaActual - 1),
-                                        $buscar
-                                    )
-                                ) ?>"
-                            >
-                                Anterior
-                            </a>
-
-                        </li>
-
-                        <li class="page-item disabled">
-
-                            <span class="page-link">
-                                Página
-                                <?= $paginaActual ?>
-                                de
-                                <?= $totalPaginas ?>
-                            </span>
-
-                        </li>
-
-                        <li class="page-item
-                            <?= $paginaActual >= $totalPaginas ? 'disabled' : '' ?>">
-
-                            <a
-                                class="page-link"
-                                href="<?= escaparActividad(
-                                    enlacePaginaActividad(
-                                        min(
-                                            $totalPaginas,
-                                            $paginaActual + 1
-                                        ),
-                                        $buscar
-                                    )
-                                ) ?>"
-                            >
-                                Siguiente
-                            </a>
-
-                        </li>
-
-                    </ul>
-
-                </nav>
-
-            <?php endif; ?>
+            <?php showPager($paginaActual, $totalPaginas, 'pagina'); ?>
 
         <?php endif; ?>
 

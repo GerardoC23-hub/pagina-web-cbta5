@@ -22,5 +22,9 @@ foreach ($products as &$product) {
 }
 unset($product);
 
+// Paginación: 6 productos por página (3 columnas x 2 filas)
+require_once __DIR__ . '/../../comun/paginacion.php';
+[$products, $page, $totalPages] = paginateRows($products, 6);
+
 // 3. Teléfono del plantel (para el aviso de arriba)
 $phone = siteContact()['phone'];

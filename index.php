@@ -44,7 +44,7 @@ require __DIR__ . '/comun/encabezado.php';
                         <img class="photo photo-4x3" src="<?= h(siteFile($slide['imagen'], '')) ?>" width="640" height="360" alt="<?= htmlspecialchars($slide['imagen_alt'], ENT_QUOTES, 'UTF-8') ?>">
                         <p class="small text-body-secondary mt-2 mb-0">Foto: <?= htmlspecialchars($slide['imagen_credito'], ENT_QUOTES, 'UTF-8') ?></p>
                       <?php else: ?>
-                        <img class="photo photo-4x3" src="assets/img/placeholder.svg" width="640" height="360" alt="<?= htmlspecialchars($slide['imagen_alt'] ?: 'Foto por agregar', ENT_QUOTES, 'UTF-8') ?>">
+                        <img class="photo photo-4x3" src="assets/img/placeholder.svg" width="640" height="360" alt="<?= htmlspecialchars($slide['imagen_alt'], ENT_QUOTES, 'UTF-8') ?>">
                       <?php endif; ?>
                     </div>
                   </div>
@@ -93,21 +93,19 @@ require __DIR__ . '/comun/encabezado.php';
         <a class="btn btn-outline-primary" href="publico/oferta/pagina.php">Ver toda la oferta</a>
       </div>
       <?php if ($careers): ?>
-        <ul class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-3 list-unstyled mb-0">
+        <ul class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-3 list-unstyled mb-0">
           <?php foreach ($careers as $i => $career): ?>
             <li class="col<?= $i === 3 ? ' d-none d-md-block' : '' ?>">
               <article class="card card-hover h-100 p-4">
                 <h3 class="card-title h5 fw-bold mb-2"><a class="stretched-link text-reset text-decoration-none" href="publico/oferta/pagina.php"><?= h($career['nombre']) ?></a></h3>
                 <?php if ($career['descripcion']): ?>
-                  <p class="card-text text-body-secondary mb-3"><?= h($career['descripcion']) ?></p>
+                  <p class="card-text text-body-secondary mb-3"><?= h(shortText($career['descripcion'])) ?></p>
                 <?php endif; ?>
                 <span class="card-link mt-auto fw-bold text-success" aria-hidden="true">Ver detalle</span>
               </article>
             </li>
           <?php endforeach; ?>
         </ul>
-      <?php else: ?>
-        <p class="text-body-secondary mb-0">La oferta educativa se publicará pronto.</p>
       <?php endif; ?>
     </div>
   </section>
@@ -119,7 +117,7 @@ require __DIR__ . '/comun/encabezado.php';
         <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
           <div>
             <h2 class="section-title mb-0" id="admission-title">Nuevo ingreso en <?= count($steps) ?> pasos</h2>
-            <p class="text-body-secondary mt-1 mb-0"><?= h($admission['ingreso_nota'] ?? 'Las fechas se publicarán aquí.') ?></p>
+            <p class="text-body-secondary mt-1 mb-0"><?= h($admission['ingreso_nota'] ?? '') ?></p>
           </div>
           <a class="btn btn-outline-primary" href="publico/nuevo-ingreso/pagina.php">Ver requisitos y fechas</a>
         </div>
@@ -149,7 +147,7 @@ require __DIR__ . '/comun/encabezado.php';
           <?php foreach ($news as $post): ?>
             <li class="col">
               <article class="card card-hover h-100 p-4">
-                <img class="photo" src="<?= h(siteFile($post['imagen'], '')) ?>" width="640" height="360" alt="<?= h($post['titulo']) ?><?= $post['imagen'] ? '' : ' (foto por agregar)' ?>" loading="lazy">
+                <img class="photo" src="<?= h(siteFile($post['imagen'], '')) ?>" width="640" height="360" alt="<?= h($post['titulo']) ?>" loading="lazy">
                 <div class="d-flex flex-wrap align-items-center gap-2 mt-3 small text-body-secondary"><span class="badge rounded-pill <?= $newsBadges[$post['categoria']] ?? $newsBadges['Noticia'] ?>"><?= h($post['categoria']) ?></span><time datetime="<?= h($post['fecha_publicacion']) ?>"><?= h(formatDateEs($post['fecha_publicacion'])) ?></time></div>
                 <h3 class="card-title h5 fw-bold mb-2"><a class="stretched-link text-reset text-decoration-none" href="publico/noticias/lista.php"><?= h($post['titulo']) ?></a></h3>
                 <?php if ($post['resumen']): ?>
@@ -160,8 +158,6 @@ require __DIR__ . '/comun/encabezado.php';
             </li>
           <?php endforeach; ?>
         </ul>
-      <?php else: ?>
-        <p class="text-body-secondary mb-0">Todavía no hay noticias publicadas.</p>
       <?php endif; ?>
     </div>
   </section>
@@ -182,19 +178,17 @@ require __DIR__ . '/comun/encabezado.php';
             <?php $activityLink = $activity['tipo'] === 'Servicio' ? 'publico/servicios/lista.php' : 'publico/clubes/lista.php'; ?>
             <li class="col">
               <article class="card card-hover h-100 p-4">
-                <img class="photo" src="<?= h(siteFile($activity['imagen'], '')) ?>" width="640" height="360" alt="<?= h($activity['nombre']) ?><?= $activity['imagen'] ? '' : ' (foto por agregar)' ?>" loading="lazy">
+                <img class="photo" src="<?= h(siteFile($activity['imagen'], '')) ?>" width="640" height="360" alt="<?= h($activity['nombre']) ?>" loading="lazy">
                 <div class="d-flex flex-wrap align-items-center gap-2 mt-3 small text-body-secondary"><span class="badge rounded-pill bg-body-tertiary text-body-secondary border"><?= h($activity['tipo']) ?></span></div>
                 <h3 class="card-title h5 fw-bold mb-2"><a class="stretched-link text-reset text-decoration-none" href="<?= $activityLink ?>"><?= h($activity['nombre']) ?></a></h3>
                 <?php if ($activity['descripcion']): ?>
-                  <p class="card-text text-body-secondary mb-3"><?= h($activity['descripcion']) ?></p>
+                  <p class="card-text text-body-secondary mb-3"><?= h(shortText($activity['descripcion'])) ?></p>
                 <?php endif; ?>
                 <span class="card-link mt-auto fw-bold text-success" aria-hidden="true">Ver más</span>
               </article>
             </li>
           <?php endforeach; ?>
         </ul>
-      <?php else: ?>
-        <p class="text-body-secondary mb-0">Pronto publicaremos los clubes, actividades y servicios.</p>
       <?php endif; ?>
     </div>
   </section>
