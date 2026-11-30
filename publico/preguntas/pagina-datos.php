@@ -1,8 +1,20 @@
 <?php
 // Datos de Preguntas frecuentes: lee la base y deja las variables listas para la vista.
-// Deja: $faqs
+// Deja: $faqs, $topics, $topic
 
 require_once __DIR__ . '/../../comun/datos-sitio.php';
 
-$sql  = "SELECT pregunta, respuesta FROM tblweb_preguntas WHERE visible = 1 ORDER BY orden ASC, id_pregunta ASC";
-$faqs = mysqli_fetch_all(mysqli_query($conexion, $sql), MYSQLI_ASSOC);
+// 1. Temas que tienen preguntas visibles y el tema elegido en el filtro
+$sql    = "SELECT DISTINCT tema FROM tblweb_preguntas WHERE visible = 1 ORDER BY tema ASC";
+$topics = array_column(mysqli_fetch_all(mysqli_query($conexion, $sql), MYSQLI_ASSOC), 'tema');
+$topic  = in_array($_GET['topic'] ?? '', $topics, true) ? $_GET['topic'] : '';
+
+// 2. Preguntas visibles (del tema elegido, si hay uno)
+$sql  = "SELECT pregunta, tema, respuesta FROM tblweb_preguntas
+         WHERE visible = 1 AND (? = '' OR tema = ?)
+         ORDER BY orden ASC, id_pregunta ASC";
+$stmt = mysqli_prepare($conexion, $sql);
+mysqli_stmt_bind_param($stmt, "ss", $topic, $topic);
+mysqli_stmt_execute($stmt);
+$faqs = mysqli_fetch_all(mysqli_stmt_get_result($stmt), MYSQLI_ASSOC);
+mysqli_stmt_close($stmt);

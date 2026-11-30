@@ -95,4 +95,4 @@ require __DIR__ . '/../../comun/encabezado.php';
   </section>
 </main>
 
-<?php require __DIR__ . '/../../comun/pie.php'; ?>
+<?php require __DIR__ . '/../../comun/pie.php'; ?>
