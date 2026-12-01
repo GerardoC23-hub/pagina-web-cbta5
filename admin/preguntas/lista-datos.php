@@ -10,7 +10,11 @@ if (!function_exists('panel_require_login')) {
 
 require_once __DIR__ . '/../../config/conexion.php';
 
-$sql   = "SELECT id_pregunta, pregunta, tema, respuesta, orden, visible FROM tblweb_preguntas ORDER BY orden, id_pregunta";
+// Si la tabla aún no tiene la columna tema, se lista sin ella
+$hasTopic = mysqli_num_rows(mysqli_query($conexion, "SHOW COLUMNS FROM tblweb_preguntas LIKE 'tema'")) > 0;
+$topicCol = $hasTopic ? 'tema' : "''";
+
+$sql   = "SELECT id_pregunta, pregunta, $topicCol AS tema, respuesta, orden, visible FROM tblweb_preguntas ORDER BY orden, id_pregunta";
 $faqs  = mysqli_fetch_all(mysqli_query($conexion, $sql), MYSQLI_ASSOC);
 $total = count($faqs);
 

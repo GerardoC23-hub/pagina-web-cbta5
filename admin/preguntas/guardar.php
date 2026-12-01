@@ -16,6 +16,9 @@ $id        = $_POST['id'] ?? null;
 $isEditing = $id !== null && ctype_digit((string) $id);
 $formPage  = 'formulario.php' . ($isEditing ? '?id=' . (int) $id : '');
 
+// Si la tabla aún no tiene la columna tema, se guarda sin ella
+$hasTopic = mysqli_num_rows(mysqli_query($conexion, "SHOW COLUMNS FROM tblweb_preguntas LIKE 'tema'")) > 0;
+
 // 1. Recibir lo que escribió la persona
 $faq = [];
 foreach (['pregunta', 'tema', 'respuesta', 'orden'] as $field) {
@@ -29,7 +32,7 @@ $errors = [];
 if (($message = textError($faq['pregunta'], 'la pregunta', 10, 200)) !== '') {
   $errors['pregunta'] = $message;
 }
-if (($message = textError($faq['tema'], 'el tema', 3, 60)) !== '') {
+if ($hasTopic && ($message = textError($faq['tema'], 'el tema', 3, 60)) !== '') {
   $errors['tema'] = $message;
 }
 if (($message = textError($faq['respuesta'], 'la respuesta', 10, 1000)) !== '') {
@@ -50,7 +53,15 @@ if ($errors) {
 // 3. Guardar
 $order = (int) $faq['orden'];
 
-if ($isEditing) {
+if (!$hasTopic) {
+  if ($isEditing) {
+    $stmt = mysqli_prepare($conexion, "UPDATE tblweb_preguntas SET pregunta = ?, respuesta = ?, orden = ?, visible = ? WHERE id_pregunta = ?");
+    mysqli_stmt_bind_param($stmt, "ssiii", $faq['pregunta'], $faq['respuesta'], $order, $faq['visible'], $id);
+  } else {
+    $stmt = mysqli_prepare($conexion, "INSERT INTO tblweb_preguntas (pregunta, respuesta, orden, visible) VALUES (?, ?, ?, ?)");
+    mysqli_stmt_bind_param($stmt, "ssii", $faq['pregunta'], $faq['respuesta'], $order, $faq['visible']);
+  }
+} elseif ($isEditing) {
   $stmt = mysqli_prepare($conexion, "UPDATE tblweb_preguntas SET pregunta = ?, tema = ?, respuesta = ?, orden = ?, visible = ? WHERE id_pregunta = ?");
   mysqli_stmt_bind_param($stmt, "sssiii", $faq['pregunta'], $faq['tema'], $faq['respuesta'], $order, $faq['visible'], $id);
 } else {

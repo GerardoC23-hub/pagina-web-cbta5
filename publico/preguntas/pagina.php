@@ -21,6 +21,7 @@ require __DIR__ . '/../../comun/encabezado.php';
       <p class="lead text-body-secondary mb-4">Respuestas a las dudas más comunes.</p>
 
       <!-- Filtro por tema -->
+<?php if ($topics): ?>
       <form class="row g-3 align-items-end mb-4" method="get" action="pagina.php">
         <div class="col-sm-7">
           <label class="form-label" for="topic">Tema</label>
@@ -36,6 +37,7 @@ require __DIR__ . '/../../comun/encabezado.php';
           <a class="link-success fw-bold" href="pagina.php">Limpiar filtro</a>
         </div>
       </form>
+<?php endif; ?>
 
       <p class="small text-body-secondary" role="status"><?= count($faqs) ?> <?= count($faqs) === 1 ? 'pregunta' : 'preguntas' ?></p>
 
@@ -51,7 +53,9 @@ require __DIR__ . '/../../comun/encabezado.php';
           </h2>
           <div class="accordion-collapse collapse" id="faq-<?= $index + 1 ?>" data-bs-parent="#faq-list">
             <div class="accordion-body">
+<?php if ($faq['tema'] !== ''): ?>
               <span class="badge rounded-pill bg-success-subtle text-success-emphasis mb-2"><?= h($faq['tema']) ?></span>
+<?php endif; ?>
               <p class="mb-0"><?= h($faq['respuesta']) ?></p>
             </div>
           </div>
