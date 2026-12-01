@@ -43,7 +43,7 @@ require __DIR__ . '/../../comun/panel-inicio.php';
                 <th scope="col">Alumno</th>
                 <th scope="col">Estado</th>
                 <th scope="col">Último acceso</th>
-                <th scope="col">Acciones</th>
+                <th class="text-end" scope="col">Acciones</th>
               </tr>
             </thead>
             <tbody>
@@ -66,14 +66,14 @@ require __DIR__ . '/../../comun/panel-inicio.php';
 <?php endif; ?>
                 </td>
                 <td><?= $student['ultimo_acceso'] ? e(date('d/m/Y H:i', strtotime($student['ultimo_acceso']))) : 'Nunca' ?></td>
-                <td>
-                  <div class="d-flex flex-wrap gap-2">
-                    <a class="btn btn-outline-primary btn-sm" href="formulario.php?id=<?= (int) $student['id_alumno'] ?>">Editar</a>
+                <td class="text-nowrap">
+                  <div class="d-flex flex-nowrap justify-content-end gap-2">
+                    <a class="btn btn-sm btn-outline-primary" href="formulario.php?id=<?= (int) $student['id_alumno'] ?>">Editar</a>
 <?php if ($student['estado'] === 'Activa'): ?>
-                    <button class="btn btn-outline-primary btn-sm" type="button" data-bs-toggle="modal" data-bs-target="#reset-modal" data-record="<?= $record ?>">Restablecer contraseña</button>
-                    <button class="btn btn-danger btn-sm" type="button" data-bs-toggle="modal" data-bs-target="#status-modal" data-record="<?= $record ?>" data-modal-title="¿Dar de baja?">Dar de baja</button>
+                    <button class="btn btn-sm btn-outline-secondary" type="button" data-bs-toggle="modal" data-bs-target="#reset-modal" data-record="<?= $record ?>">Restablecer contraseña</button>
+                    <button class="btn btn-sm btn-outline-danger" type="button" data-bs-toggle="modal" data-bs-target="#status-modal" data-record="<?= $record ?>" data-modal-title="¿Dar de baja?">Dar de baja</button>
 <?php else: ?>
-                    <button class="btn btn-success btn-sm" type="button" data-bs-toggle="modal" data-bs-target="#status-modal" data-record="<?= $record ?>" data-modal-title="¿Reactivar cuenta?">Reactivar</button>
+                    <button class="btn btn-sm btn-outline-success" type="button" data-bs-toggle="modal" data-bs-target="#status-modal" data-record="<?= $record ?>" data-modal-title="¿Reactivar cuenta?">Reactivar</button>
 <?php endif; ?>
                   </div>
                 </td>

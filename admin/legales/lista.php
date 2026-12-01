@@ -29,7 +29,7 @@ require __DIR__ . '/../../comun/panel-inicio.php';
               <tr>
                 <th scope="col">Texto</th>
                 <th scope="col">Última actualización</th>
-                <th scope="col">Acciones</th>
+                <th class="text-end" scope="col">Acciones</th>
               </tr>
             </thead>
             <tbody>
@@ -37,11 +37,11 @@ require __DIR__ . '/../../comun/panel-inicio.php';
               <tr>
                 <th class="fw-bold" scope="row"><?= e($legal['titulo']) ?></th>
                 <td class="text-nowrap"><?= date('d/m/Y H:i', strtotime($legal['actualizado_en'])) ?></td>
-                <td>
-                  <div class="d-flex flex-wrap gap-2">
-                    <a class="btn btn-outline-primary btn-sm" href="formulario.php?clave=<?= e($legal['clave']) ?>">Editar</a>
+                <td class="text-nowrap">
+                  <div class="d-flex flex-nowrap justify-content-end gap-2">
+                    <a class="btn btn-sm btn-outline-primary" href="formulario.php?clave=<?= e($legal['clave']) ?>">Editar</a>
 <?php if (isset($legalPages[$legal['clave']])): ?>
-                    <a class="btn btn-outline-primary btn-sm" href="<?= $base . $legalPages[$legal['clave']] ?>" target="_blank" rel="noopener">Ver en el sitio</a>
+                    <a class="btn btn-sm btn-outline-secondary" href="<?= $base . $legalPages[$legal['clave']] ?>" target="_blank" rel="noopener">Ver en el sitio</a>
 <?php endif; ?>
                   </div>
                 </td>

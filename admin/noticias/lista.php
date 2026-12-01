@@ -63,7 +63,7 @@ require __DIR__ . '/../../comun/panel-inicio.php';
                 <th scope="col">Categoría</th>
                 <th scope="col">Fecha</th>
                 <th scope="col">Estado</th>
-                <th scope="col">Acciones</th>
+                <th class="text-end" scope="col">Acciones</th>
               </tr>
             </thead>
             <tbody>
@@ -87,10 +87,10 @@ if ($item['estado'] === 'Borrador') {
                 <td><?= e($item['categoria']) ?></td>
                 <td class="text-nowrap"><?= date('d/m/Y', strtotime($item['fecha_publicacion'])) ?></td>
                 <td><span class="badge rounded-pill <?= $status[1] ?>"><?= $status[0] ?></span></td>
-                <td>
-                  <div class="d-flex flex-wrap gap-2">
-                    <a class="btn btn-outline-primary btn-sm" href="formulario.php?id=<?= (int) $item['id_publicacion'] ?>">Editar</a>
-                    <button class="btn btn-danger btn-sm" type="button" data-bs-toggle="modal" data-bs-target="#delete-modal" data-record="<?= e(json_encode(['id' => $item['id_publicacion'], 'name' => $item['titulo']], JSON_UNESCAPED_UNICODE)) ?>">Eliminar</button>
+                <td class="text-nowrap">
+                  <div class="d-flex flex-nowrap justify-content-end gap-2">
+                    <a class="btn btn-sm btn-outline-primary" href="formulario.php?id=<?= (int) $item['id_publicacion'] ?>">Editar</a>
+                    <button class="btn btn-sm btn-outline-danger" type="button" data-bs-toggle="modal" data-bs-target="#delete-modal" data-record="<?= e(json_encode(['id' => $item['id_publicacion'], 'name' => $item['titulo']], JSON_UNESCAPED_UNICODE)) ?>">Eliminar</button>
                   </div>
                 </td>
               </tr>

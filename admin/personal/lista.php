@@ -38,7 +38,7 @@ require __DIR__ . '/../../comun/panel-inicio.php';
                 <th scope="col">Área</th>
                 <th scope="col">Orden</th>
                 <th scope="col">Estado</th>
-                <th scope="col">Acciones</th>
+                <th class="text-end" scope="col">Acciones</th>
               </tr>
             </thead>
             <tbody>
@@ -59,10 +59,10 @@ require __DIR__ . '/../../comun/panel-inicio.php';
                   <span class="badge rounded-pill text-bg-secondary">Sin autorizar</span>
 <?php endif; ?>
                 </td>
-                <td>
-                  <div class="d-flex flex-wrap gap-2">
-                    <a class="btn btn-outline-primary btn-sm" href="formulario.php?id=<?= (int) $person['id_personal'] ?>">Editar</a>
-                    <button class="btn btn-danger btn-sm" type="button" data-bs-toggle="modal" data-bs-target="#delete-modal" data-record="<?= e(json_encode(['id' => $person['id_personal'], 'name' => $person['nombre']], JSON_UNESCAPED_UNICODE)) ?>">Eliminar</button>
+                <td class="text-nowrap">
+                  <div class="d-flex flex-nowrap justify-content-end gap-2">
+                    <a class="btn btn-sm btn-outline-primary" href="formulario.php?id=<?= (int) $person['id_personal'] ?>">Editar</a>
+                    <button class="btn btn-sm btn-outline-danger" type="button" data-bs-toggle="modal" data-bs-target="#delete-modal" data-record="<?= e(json_encode(['id' => $person['id_personal'], 'name' => $person['nombre']], JSON_UNESCAPED_UNICODE)) ?>">Eliminar</button>
                   </div>
                 </td>
               </tr>

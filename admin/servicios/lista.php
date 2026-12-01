@@ -44,7 +44,7 @@ require __DIR__ . '/../../comun/panel-inicio.php';
               <th scope="col">Nombre</th>
               <th scope="col">Horario de atención</th>
               <th scope="col">Descripción</th>
-              <th scope="col">Acciones</th>
+              <th class="text-end" scope="col">Acciones</th>
             </tr>
           </thead>
           <tbody>
@@ -53,10 +53,10 @@ require __DIR__ . '/../../comun/panel-inicio.php';
               <th scope="row"><?= e($service['nombre']) ?></th>
               <td><?= e($service['horario']) ?: '—' ?></td>
               <td><?= e($service['descripcion']) ?></td>
-              <td>
-                <div class="d-flex gap-2">
-                  <a class="btn btn-outline-primary" href="formulario.php?id=<?= (int) $service['id_actividad'] ?>">Editar</a>
-                  <button class="btn btn-danger" type="button" data-bs-toggle="modal" data-bs-target="#delete-modal" data-record="<?= e(json_encode(['id' => $service['id_actividad'], 'name' => $service['nombre']], JSON_UNESCAPED_UNICODE)) ?>">Eliminar</button>
+              <td class="text-nowrap">
+                <div class="d-flex flex-nowrap justify-content-end gap-2">
+                  <a class="btn btn-sm btn-outline-primary" href="formulario.php?id=<?= (int) $service['id_actividad'] ?>">Editar</a>
+                  <button class="btn btn-sm btn-outline-danger" type="button" data-bs-toggle="modal" data-bs-target="#delete-modal" data-record="<?= e(json_encode(['id' => $service['id_actividad'], 'name' => $service['nombre']], JSON_UNESCAPED_UNICODE)) ?>">Eliminar</button>
                 </div>
               </td>
             </tr>
