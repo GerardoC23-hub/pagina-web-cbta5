@@ -21,7 +21,7 @@ $noindex     = true;
 $sideIcon   = 'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z M9 12l2 2 4-4';
 $sideTitle  = 'Crea una contraseña segura';
 $sideText   = 'Elige una contraseña que solo tú conozcas y no uses en otros sitios.';
-$sidePoints = ['Mínimo 8 caracteres', 'Una letra mayúscula', 'Un número'];
+$sidePoints = ['Mínimo 8 caracteres', 'Una letra mayúscula', 'Un número', 'Un símbolo'];
 
 require __DIR__ . '/../../comun/cabecera-html.php';
 require __DIR__ . '/../../comun/encabezado.php';

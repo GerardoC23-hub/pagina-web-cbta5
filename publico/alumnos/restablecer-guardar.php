@@ -17,9 +17,9 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST' || !preg_match('/^[0-9a-f]{64}$/', $to
 $returnTo = 'restablecer.php?token=' . $token;
 $error    = '';
 
-// Regla 8 caracteres, una mayúscula y un número
-if (!preg_match('/^(?=.*[A-Z])(?=.*\d).{8,}$/', $password)) {
-    $error = 'Mínimo 8 caracteres, una mayúscula y un número.';
+// Regla: 8 caracteres, una mayúscula, un número y un símbolo
+if (!preg_match('/^(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).{8,}$/', $password)) {
+    $error = 'Mínimo 8 caracteres, una mayúscula, un número y un símbolo.';
 } elseif ($password !== $confirm) {
     $error = 'Las contraseñas no coinciden.';
 }

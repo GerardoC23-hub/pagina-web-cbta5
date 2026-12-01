@@ -14,9 +14,9 @@ $confirm  = $_POST['confirm_password'] ?? '';
 $error    = '';
 $goTo     = 'primer-acceso.php';
 
-// Regla 8 caracteres, una mayúscula y un número
-if (!preg_match('/^(?=.*[A-Z])(?=.*\d).{8,}$/', $password)) {
-    $error = 'Mínimo 8 caracteres, una mayúscula y un número.';
+// Regla: 8 caracteres, una mayúscula, un número y un símbolo
+if (!preg_match('/^(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).{8,}$/', $password)) {
+    $error = 'Mínimo 8 caracteres, una mayúscula, un número y un símbolo.';
 } elseif ($password !== $confirm) {
     $error = 'Las contraseñas no coinciden.';
 } else {
