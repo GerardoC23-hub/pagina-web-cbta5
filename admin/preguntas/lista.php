@@ -44,7 +44,9 @@ require __DIR__ . '/../../comun/panel-inicio.php';
               <tr>
                 <th class="fw-bold" scope="row">
                   <?= e($faq['pregunta']) ?>
+<?php if ($faq['tema'] !== ''): ?>
                   <span class="d-block small fw-normal text-success"><?= e($faq['tema']) ?></span>
+<?php endif; ?>
                   <span class="d-block small fw-normal text-secondary"><?= e(mb_strimwidth($faq['respuesta'], 0, 110, '…')) ?></span>
                 </th>
                 <td><?= (int) $faq['orden'] ?></td>

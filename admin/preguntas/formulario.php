@@ -42,6 +42,7 @@ require __DIR__ . '/../../comun/panel-inicio.php';
           <div class="invalid-feedback"><?= e($errors['pregunta'] ?? 'Escribe la pregunta.') ?></div>
         </div>
 
+<?php if ($hasTopic): ?>
         <div class="col-md-6">
           <label class="form-label" for="tema">Tema *</label>
           <input class="form-control<?= isset($errors['tema']) ? ' is-invalid' : '' ?>" id="tema" name="tema" type="text" list="topics" minlength="3" maxlength="60" pattern=".*\p{L}.*" value="<?= e($faq['tema']) ?>"
@@ -54,6 +55,7 @@ require __DIR__ . '/../../comun/panel-inicio.php';
           <div class="form-text">Elige uno de la lista o escribe uno nuevo.</div>
           <div class="invalid-feedback"><?= e($errors['tema'] ?? 'Escribe el tema.') ?></div>
         </div>
+<?php endif; ?>
 
         <div class="col-12">
           <label class="form-label" for="respuesta">Respuesta *</label>

@@ -4,14 +4,21 @@
 
 require_once __DIR__ . '/../../comun/datos-sitio.php';
 
+// Si la tabla aún no tiene la columna tema, la página funciona sin el filtro
+$hasTopic = mysqli_num_rows(mysqli_query($conexion, "SHOW COLUMNS FROM tblweb_preguntas LIKE 'tema'")) > 0;
+$topicCol = $hasTopic ? 'tema' : "''";
+
 // 1. Temas que tienen preguntas visibles y el tema elegido en el filtro
-$sql    = "SELECT DISTINCT tema FROM tblweb_preguntas WHERE visible = 1 ORDER BY tema ASC";
-$topics = array_column(mysqli_fetch_all(mysqli_query($conexion, $sql), MYSQLI_ASSOC), 'tema');
+$topics = [];
+if ($hasTopic) {
+    $sql    = "SELECT DISTINCT tema FROM tblweb_preguntas WHERE visible = 1 ORDER BY tema ASC";
+    $topics = array_column(mysqli_fetch_all(mysqli_query($conexion, $sql), MYSQLI_ASSOC), 'tema');
+}
 $topic  = in_array($_GET['topic'] ?? '', $topics, true) ? $_GET['topic'] : '';
 
 // 2. Preguntas visibles (del tema elegido, si hay uno)
-$sql  = "SELECT pregunta, tema, respuesta FROM tblweb_preguntas
-         WHERE visible = 1 AND (? = '' OR tema = ?)
+$sql  = "SELECT pregunta, $topicCol AS tema, respuesta FROM tblweb_preguntas
+         WHERE visible = 1 AND (? = '' OR $topicCol = ?)
          ORDER BY orden ASC, id_pregunta ASC";
 $stmt = mysqli_prepare($conexion, $sql);
 mysqli_stmt_bind_param($stmt, "ss", $topic, $topic);

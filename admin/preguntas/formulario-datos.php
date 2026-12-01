@@ -15,9 +15,13 @@ $isEditing = $id !== null && ctype_digit((string) $id);
 
 $faq = ['pregunta' => '', 'tema' => '', 'respuesta' => '', 'orden' => 0, 'visible' => 1];
 
+// Si la tabla aún no tiene la columna tema, el formulario no lo pide
+$hasTopic = mysqli_num_rows(mysqli_query($conexion, "SHOW COLUMNS FROM tblweb_preguntas LIKE 'tema'")) > 0;
+$topicCol = $hasTopic ? 'tema' : "''";
+
 // 1. Al editar, leer la pregunta de la base
 if ($isEditing) {
-  $stmt = mysqli_prepare($conexion, "SELECT pregunta, tema, respuesta, orden, visible FROM tblweb_preguntas WHERE id_pregunta = ?");
+  $stmt = mysqli_prepare($conexion, "SELECT pregunta, $topicCol AS tema, respuesta, orden, visible FROM tblweb_preguntas WHERE id_pregunta = ?");
   mysqli_stmt_bind_param($stmt, "i", $id);
   mysqli_stmt_execute($stmt);
   $found = mysqli_fetch_assoc(mysqli_stmt_get_result($stmt));
@@ -32,7 +36,10 @@ if ($isEditing) {
 }
 
 // 2. Temas que ya existen (se ofrecen al escribir el tema)
-$topics = array_column(mysqli_fetch_all(mysqli_query($conexion, "SELECT DISTINCT tema FROM tblweb_preguntas ORDER BY tema"), MYSQLI_ASSOC), 'tema');
+$topics = [];
+if ($hasTopic) {
+  $topics = array_column(mysqli_fetch_all(mysqli_query($conexion, "SELECT DISTINCT tema FROM tblweb_preguntas ORDER BY tema"), MYSQLI_ASSOC), 'tema');
+}
 
 // 3. Si el guardado falló, recuperar lo que escribió y sus errores (se usan una sola vez)
 $errors = $_SESSION['form_errors'] ?? [];

@@ -32,7 +32,7 @@ foreach (preg_split('/\R/', $admission['ingreso_proceso'] ?? '', -1, PREG_SPLIT_
 $news = mysqli_fetch_all(mysqli_query($conexion,
   "SELECT titulo, resumen, categoria, imagen, fecha_publicacion FROM tblweb_publicaciones
      WHERE estado = 'Publicada' AND solo_alumnos = 0 AND fecha_publicacion <= CURDATE()
-     ORDER BY fecha_publicacion DESC, id_publicacion DESC LIMIT 6"), MYSQLI_ASSOC);
+     ORDER BY fecha_publicacion DESC, id_publicacion DESC LIMIT 3"), MYSQLI_ASSOC);
 $newsBadges = ['Noticia' => 'bg-secondary-subtle text-secondary-emphasis', 'Aviso' => 'bg-warning-subtle text-warning-emphasis',
                'Evento' => 'bg-info-subtle text-info-emphasis', 'Logro' => 'bg-success-subtle text-success-emphasis'];
 
