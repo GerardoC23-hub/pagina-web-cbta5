@@ -11,6 +11,7 @@ require_once __DIR__ . '/../../config/conexion.php';
 $base = '../../';
 $title = 'Oferta educativa | Panel CBTa No. 5';
 $styles = ['pages/panel.css'];
+$scripts = ['panel-forms.js'];
 $withSite = false;
 $noindex = true;
 $panelPage = 'oferta';
@@ -485,14 +486,17 @@ require __DIR__ . '/../../comun/panel-inicio.php';
 
                                 <!-- BOTÓN EDITAR -->
 
-                                <td class="text-center">
+                                <td class="text-nowrap">
 
-                                    <a
-                                        href="formulario.php?id=<?= (int)$carrera['id_carrera'] ?>"
-                                        class="btn btn-outline-success btn-sm"
-                                    >
-                                        Editar
-                                    </a>
+                                    <div class="d-flex flex-nowrap justify-content-end gap-2">
+                                        <a
+                                            href="formulario.php?id=<?= (int)$carrera['id_carrera'] ?>"
+                                            class="btn btn-sm btn-outline-primary"
+                                        >
+                                            Editar
+                                        </a>
+                                        <button class="btn btn-sm btn-outline-danger" type="button" data-bs-toggle="modal" data-bs-target="#delete-modal" data-record="<?= e(json_encode(['id' => $carrera['id_carrera'], 'name' => $carrera['nombre']], JSON_UNESCAPED_UNICODE)) ?>">Eliminar</button>
+                                    </div>
 
                                 </td>
 
@@ -515,6 +519,26 @@ require __DIR__ . '/../../comun/panel-inicio.php';
 <!-- PAGINACIÓN -->
 
 <?php if (!$errorConsulta) { showPager($paginaActual, $totalPaginas, 'pagina'); } ?>
+
+<!-- Ventana: confirmar eliminar -->
+<div class="modal fade" id="delete-modal" tabindex="-1" aria-labelledby="delete-modal-title" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <form class="modal-content" action="eliminar.php" method="post">
+      <input type="hidden" name="id">
+      <div class="modal-header">
+        <h2 class="modal-title h5 fw-bold" id="delete-modal-title">¿Eliminar carrera?</h2>
+        <button class="btn-close" type="button" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+      </div>
+      <div class="modal-body">
+        <p class="mb-0">Vas a eliminar «<strong data-fill="name"></strong>», su fotografía y su plan de estudios. Esta acción no se puede deshacer.</p>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline-primary" type="button" data-bs-dismiss="modal">Cancelar</button>
+        <button class="btn btn-danger" type="submit">Sí, eliminar</button>
+      </div>
+    </form>
+  </div>
+</div>
 
 <?php
 require __DIR__ . '/../../comun/panel-fin.php';

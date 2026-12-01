@@ -49,7 +49,7 @@ require __DIR__ . '/../../comun/panel-inicio.php';
                 <th scope="col">Nombre</th>
                 <th scope="col">Orden</th>
                 <th scope="col">Elementos</th>
-                <th scope="col">Acciones</th>
+                <th class="text-end" scope="col">Acciones</th>
               </tr>
             </thead>
             <tbody>
@@ -58,10 +58,10 @@ require __DIR__ . '/../../comun/panel-inicio.php';
                 <th class="fw-bold" scope="row"><?= e($album['nombre']) ?></th>
                 <td><?= (int) $album['orden'] ?></td>
                 <td><?= (int) $album['total'] ?></td>
-                <td>
-                  <div class="d-flex flex-wrap gap-2">
-                    <button class="btn btn-outline-primary btn-sm" type="button" data-bs-toggle="modal" data-bs-target="#album-modal" data-modal-title="Editar álbum" data-record="<?= e(json_encode(['id' => $album['id_album'], 'nombre' => $album['nombre'], 'orden' => $album['orden']], JSON_UNESCAPED_UNICODE)) ?>">Editar</button>
-                    <button class="btn btn-danger btn-sm" type="button" data-bs-toggle="modal" data-bs-target="#delete-album-modal" data-record="<?= e(json_encode(['id' => $album['id_album'], 'name' => $album['nombre']], JSON_UNESCAPED_UNICODE)) ?>">Eliminar</button>
+                <td class="text-nowrap">
+                  <div class="d-flex flex-nowrap justify-content-end gap-2">
+                    <button class="btn btn-sm btn-outline-primary" type="button" data-bs-toggle="modal" data-bs-target="#album-modal" data-modal-title="Editar álbum" data-record="<?= e(json_encode(['id' => $album['id_album'], 'nombre' => $album['nombre'], 'orden' => $album['orden']], JSON_UNESCAPED_UNICODE)) ?>">Editar</button>
+                    <button class="btn btn-sm btn-outline-danger" type="button" data-bs-toggle="modal" data-bs-target="#delete-album-modal" data-record="<?= e(json_encode(['id' => $album['id_album'], 'name' => $album['nombre']], JSON_UNESCAPED_UNICODE)) ?>">Eliminar</button>
                   </div>
                 </td>
               </tr>
@@ -83,7 +83,7 @@ require __DIR__ . '/../../comun/panel-inicio.php';
                 <th scope="col">Álbum</th>
                 <th scope="col">Orden</th>
                 <th scope="col">Estado</th>
-                <th scope="col">Acciones</th>
+                <th class="text-end" scope="col">Acciones</th>
               </tr>
             </thead>
             <tbody>
@@ -103,15 +103,15 @@ $image = $file ? $base . $file : $base . 'assets/img/placeholder.svg';
                 <td><?= $item['album'] ? e($item['album']) : '<span class="text-secondary">Sin álbum</span>' ?></td>
                 <td><?= (int) $item['orden'] ?></td>
                 <td><span class="badge rounded-pill <?= $item['visible'] ? 'text-bg-success' : 'text-bg-secondary' ?>"><?= $item['visible'] ? 'Publicado' : 'Oculto' ?></span></td>
-                <td>
-                  <div class="d-flex flex-wrap gap-2">
-                    <a class="btn btn-outline-primary btn-sm" href="formulario.php?id=<?= (int) $item['id_galeria'] ?>">Editar</a>
+                <td class="text-nowrap">
+                  <div class="d-flex flex-nowrap justify-content-end gap-2">
+                    <a class="btn btn-sm btn-outline-primary" href="formulario.php?id=<?= (int) $item['id_galeria'] ?>">Editar</a>
                     <form action="visibilidad.php" method="post">
                       <input type="hidden" name="id" value="<?= (int) $item['id_galeria'] ?>">
                       <input type="hidden" name="t" value="<?= $tab ?>">
-                      <button class="btn btn-outline-primary btn-sm" type="submit"><?= $item['visible'] ? 'Ocultar' : 'Publicar' ?></button>
+                      <button class="btn btn-sm btn-outline-secondary" type="submit"><?= $item['visible'] ? 'Ocultar' : 'Publicar' ?></button>
                     </form>
-                    <button class="btn btn-danger btn-sm" type="button" data-bs-toggle="modal" data-bs-target="#delete-modal" data-record="<?= e(json_encode(['id' => $item['id_galeria'], 'name' => $item['titulo']], JSON_UNESCAPED_UNICODE)) ?>">Eliminar</button>
+                    <button class="btn btn-sm btn-outline-danger" type="button" data-bs-toggle="modal" data-bs-target="#delete-modal" data-record="<?= e(json_encode(['id' => $item['id_galeria'], 'name' => $item['titulo']], JSON_UNESCAPED_UNICODE)) ?>">Eliminar</button>
                   </div>
                 </td>
               </tr>

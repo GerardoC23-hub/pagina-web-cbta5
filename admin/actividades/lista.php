@@ -50,6 +50,7 @@ require_once __DIR__ . '/../../comun/paginacion.php';
 $base      = '../../';
 $title     = 'Actividades · Panel de administración';
 $styles    = ['pages/panel.css'];
+$scripts   = ['panel-forms.js'];
 $withSite  = false;
 $noindex   = true;
 $panelPage = 'actividades';
@@ -252,12 +253,15 @@ require __DIR__ . '/../../comun/panel-inicio.php';
                 <?php endif; ?>
               </td>
 
-              <td>
-                <a
-                  href="formulario.php?id=<?= (int) $actividad['id_actividad'] ?>"
-                  class="btn btn-sm btn-outline-success">
-                  Editar
-                </a>
+              <td class="text-nowrap">
+                <div class="d-flex flex-nowrap justify-content-end gap-2">
+                  <a
+                    href="formulario.php?id=<?= (int) $actividad['id_actividad'] ?>"
+                    class="btn btn-sm btn-outline-primary">
+                    Editar
+                  </a>
+                  <button class="btn btn-sm btn-outline-danger" type="button" data-bs-toggle="modal" data-bs-target="#delete-modal" data-record="<?= e(json_encode(['id' => $actividad['id_actividad'], 'name' => $actividad['nombre']], JSON_UNESCAPED_UNICODE)) ?>">Eliminar</button>
+                </div>
               </td>
 
             </tr>
@@ -279,6 +283,26 @@ require __DIR__ . '/../../comun/panel-inicio.php';
   </div>
 
 </section>
+
+<!-- Ventana: confirmar eliminar -->
+<div class="modal fade" id="delete-modal" tabindex="-1" aria-labelledby="delete-modal-title" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <form class="modal-content" action="eliminar.php" method="post">
+      <input type="hidden" name="id">
+      <div class="modal-header">
+        <h2 class="modal-title h5 fw-bold" id="delete-modal-title">¿Eliminar actividad?</h2>
+        <button class="btn-close" type="button" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+      </div>
+      <div class="modal-body">
+        <p class="mb-0">Vas a eliminar «<strong data-fill="name"></strong>» y su fotografía. Esta acción no se puede deshacer.</p>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline-primary" type="button" data-bs-dismiss="modal">Cancelar</button>
+        <button class="btn btn-danger" type="submit">Sí, eliminar</button>
+      </div>
+    </form>
+  </div>
+</div>
 
 <?php
 require __DIR__ . '/../../comun/panel-fin.php';

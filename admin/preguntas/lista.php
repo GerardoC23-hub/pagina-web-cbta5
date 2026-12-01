@@ -36,7 +36,7 @@ require __DIR__ . '/../../comun/panel-inicio.php';
                 <th scope="col">Pregunta</th>
                 <th scope="col">Orden</th>
                 <th scope="col">Estado</th>
-                <th scope="col">Acciones</th>
+                <th class="text-end" scope="col">Acciones</th>
               </tr>
             </thead>
             <tbody>
@@ -49,14 +49,14 @@ require __DIR__ . '/../../comun/panel-inicio.php';
                 </th>
                 <td><?= (int) $faq['orden'] ?></td>
                 <td><span class="badge rounded-pill <?= $faq['visible'] ? 'text-bg-success' : 'text-bg-secondary' ?>"><?= $faq['visible'] ? 'Visible' : 'Oculta' ?></span></td>
-                <td>
-                  <div class="d-flex flex-wrap gap-2">
-                    <a class="btn btn-outline-primary btn-sm" href="formulario.php?id=<?= (int) $faq['id_pregunta'] ?>">Editar</a>
+                <td class="text-nowrap">
+                  <div class="d-flex flex-nowrap justify-content-end gap-2">
+                    <a class="btn btn-sm btn-outline-primary" href="formulario.php?id=<?= (int) $faq['id_pregunta'] ?>">Editar</a>
                     <form action="visibilidad.php" method="post">
                       <input type="hidden" name="id" value="<?= (int) $faq['id_pregunta'] ?>">
-                      <button class="btn btn-outline-primary btn-sm" type="submit"><?= $faq['visible'] ? 'Ocultar' : 'Mostrar' ?></button>
+                      <button class="btn btn-sm btn-outline-secondary" type="submit"><?= $faq['visible'] ? 'Ocultar' : 'Mostrar' ?></button>
                     </form>
-                    <button class="btn btn-danger btn-sm" type="button" data-bs-toggle="modal" data-bs-target="#delete-modal" data-record="<?= e(json_encode(['id' => $faq['id_pregunta'], 'name' => $faq['pregunta']], JSON_UNESCAPED_UNICODE)) ?>">Eliminar</button>
+                    <button class="btn btn-sm btn-outline-danger" type="button" data-bs-toggle="modal" data-bs-target="#delete-modal" data-record="<?= e(json_encode(['id' => $faq['id_pregunta'], 'name' => $faq['pregunta']], JSON_UNESCAPED_UNICODE)) ?>">Eliminar</button>
                   </div>
                 </td>
               </tr>

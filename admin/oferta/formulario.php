@@ -3,6 +3,7 @@
 require __DIR__ . '/../../comun/sesion-panel.php';
 panel_require_login();
 require_once __DIR__ . '/../../config/conexion.php';
+require_once __DIR__ . '/../../comun/archivos-panel.php';
 
 $base = '../../';
 $styles = ['pages/panel.css'];
@@ -119,6 +120,9 @@ $datos = [
 
 // CARGAR INFORMACIÓN PARA EDITAR
 
+$imagenAnterior    = '';
+$documentoAnterior = '';
+
 if ($id > 0) {
 
     $stmt = mysqli_prepare(
@@ -141,6 +145,8 @@ if ($id > 0) {
     }
 
     $datos = array_merge($datos, $existente);
+    $imagenAnterior   = (string)$existente['imagen'];
+    $documentoAnterior = (string)$existente['documento'];
 }
 
 // PROTECCIÓN DEL FORMULARIO
@@ -343,6 +349,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 error_log('Guardar carrera: ' . mysqli_error($conexion));
             } else {
                 mysqli_stmt_close($stmt);
+
+                // Si se subió otro archivo, el anterior se borra para no dejar archivos sin usar
+                if ($nuevaImagen && $imagenAnterior !== '' && $imagenAnterior !== $datos['imagen']) {
+                    deleteImage($imagenAnterior);
+                }
+
+                if ($nuevoDocumento && $documentoAnterior !== '' && $documentoAnterior !== $datos['documento']) {
+                    deleteImage($documentoAnterior);
+                }
 
                 $_SESSION['flash'] = [
                     'type' => 'success',
@@ -574,9 +589,16 @@ require __DIR__ . '/../../comun/panel-inicio.php';
 
                 <?php if ($id && $datos['imagen']): ?>
 
+                    <img
+                        class="d-block rounded border object-fit-cover mt-3"
+                        src="<?= carreraHtml('../../' . $datos['imagen']) ?>"
+                        width="192"
+                        height="108"
+                        alt="Fotografía actual de la carrera"
+                    >
+
                     <div class="small text-secondary mt-2">
-                        Ya hay una fotografía guardada.
-                        Selecciona otra solo si deseas reemplazarla.
+                        Foto actual. Selecciona otra solo si deseas reemplazarla.
                     </div>
 
                 <?php endif; ?>
@@ -622,7 +644,8 @@ require __DIR__ . '/../../comun/panel-inicio.php';
                 <?php if ($id && $datos['documento']): ?>
 
                     <div class="small text-secondary mt-2">
-                        Ya hay un documento guardado.
+                        Documento actual:
+                        <a href="<?= carreraHtml('../../' . $datos['documento']) ?>" target="_blank" rel="noopener"><?= carreraHtml(basename($datos['documento'])) ?></a>.
                         Selecciona otro solo si deseas reemplazarlo.
                     </div>
 

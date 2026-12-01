@@ -44,7 +44,7 @@ require __DIR__ . '/../../comun/panel-inicio.php';
               <th scope="col">Producto</th>
               <th scope="col">Precio</th>
               <th scope="col">Estado</th>
-              <th scope="col">Acciones</th>
+              <th class="text-end" scope="col">Acciones</th>
             </tr>
           </thead>
           <tbody>
@@ -59,14 +59,14 @@ require __DIR__ . '/../../comun/panel-inicio.php';
                 <span class="badge rounded-pill bg-secondary-subtle text-secondary-emphasis">Borrador</span>
 <?php endif; ?>
               </td>
-              <td>
-                <div class="d-flex gap-2">
-                  <a class="btn btn-outline-primary" href="formulario.php?id=<?= (int) $product['id_producto'] ?>">Editar</a>
+              <td class="text-nowrap">
+                <div class="d-flex flex-nowrap justify-content-end gap-2">
+                  <a class="btn btn-sm btn-outline-primary" href="formulario.php?id=<?= (int) $product['id_producto'] ?>">Editar</a>
                   <form action="estado.php" method="post">
                     <input type="hidden" name="id" value="<?= (int) $product['id_producto'] ?>">
-                    <button class="btn btn-outline-primary" type="submit"><?= $product['disponible'] ? 'Despublicar' : 'Publicar' ?></button>
+                    <button class="btn btn-sm btn-outline-secondary" type="submit"><?= $product['disponible'] ? 'Despublicar' : 'Publicar' ?></button>
                   </form>
-                  <button class="btn btn-danger" type="button" data-bs-toggle="modal" data-bs-target="#delete-modal" data-record="<?= e(json_encode(['id' => $product['id_producto'], 'name' => $product['nombre']], JSON_UNESCAPED_UNICODE)) ?>">Eliminar</button>
+                  <button class="btn btn-sm btn-outline-danger" type="button" data-bs-toggle="modal" data-bs-target="#delete-modal" data-record="<?= e(json_encode(['id' => $product['id_producto'], 'name' => $product['nombre']], JSON_UNESCAPED_UNICODE)) ?>">Eliminar</button>
                 </div>
               </td>
             </tr>

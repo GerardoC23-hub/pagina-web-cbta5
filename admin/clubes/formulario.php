@@ -3,6 +3,7 @@ require __DIR__ . '/../../comun/sesion-panel.php';
 panel_require_login();
 
 require_once __DIR__ . '/../../config/conexion.php';
+require_once __DIR__ . '/../../comun/archivos-panel.php';
 
 // CONFIGURACIÓN
 
@@ -95,6 +96,8 @@ $seleccionadoId = 0;
 
 // CARGAR CLUB EXISTENTE
 
+$imagenAnterior = '';
+
 if ($id > 0) {
 
   $stmt = mysqli_prepare(
@@ -134,6 +137,7 @@ if ($id > 0) {
   }
 
   $club = array_merge($club, $existente);
+  $imagenAnterior = (string)$existente['imagen'];
 
   // IDENTIFICAR RESPONSABLE ACTUAL
 
@@ -561,6 +565,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         mysqli_stmt_close($stmt);
 
+        // Si se subió otra foto, la anterior se borra para no dejar archivos sin usar
+        if ($subirFoto && $imagenAnterior !== '' && $imagenAnterior !== $club['imagen']) {
+          deleteImage($imagenAnterior);
+        }
+
         $_SESSION['flash'] = [
           'type' => 'success',
           'text' => $id > 0
@@ -919,11 +928,15 @@ require __DIR__ . '/../../comun/panel-inicio.php';
 
         <?php if (!empty($club['imagen'])): ?>
 
-          <p class="small text-success mt-2 mb-0">
+          <img
+            class="d-block rounded border object-fit-cover mt-3"
+            src="<?= clubH('../../' . $club['imagen']) ?>"
+            width="192"
+            height="108"
+            alt="Fotografía actual del club">
 
-            Este club ya tiene una fotografía.
-            Selecciona otra solo para reemplazarla.
-
+          <p class="small text-secondary mt-2 mb-0">
+            Foto actual. Selecciona otra solo para reemplazarla.
           </p>
 
         <?php endif; ?>

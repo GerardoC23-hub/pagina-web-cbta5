@@ -2,6 +2,7 @@
 require __DIR__ . '/../../comun/sesion-panel.php';
 panel_require_login();
 require_once __DIR__ . '/../../config/conexion.php';
+require_once __DIR__ . '/../../comun/archivos-panel.php';
 
 // RESPONSABLES DEL DIRECTORIO
 
@@ -589,6 +590,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
                 mysqli_stmt_close($stmt);
 
+                // Si se subió otra foto, la anterior se borra para no dejar archivos sin usar
+                $imagenAnterior = (string) ($actividadOriginal['imagen'] ?? '');
+
+                if ($nuevoArchivo !== null && $imagenAnterior !== '' && $imagenAnterior !== $datos['imagen']) {
+                    deleteImage($imagenAnterior);
+                }
+
                 header(
                     'Location: lista.php'
                 );
@@ -1087,13 +1095,19 @@ require __DIR__ . '/../../comun/panel-inicio.php';
                         $datos['imagen']
                     ): ?>
 
+                        <img
+                            class="d-block rounded border object-fit-cover mt-3"
+                            src="<?= actividadEscapar('../../' . $datos['imagen']) ?>"
+                            width="192"
+                            height="108"
+                            alt="Fotografía actual de la actividad"
+                        >
+
                         <div
                             class="mt-2 small text-secondary"
                         >
 
-                            Ya hay una fotografía asociada.
-                            Si no seleccionas otra,
-                            se conservará.
+                            Foto actual. Selecciona otra solo para reemplazarla.
 
                         </div>
 

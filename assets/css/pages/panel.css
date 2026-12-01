@@ -8,3 +8,7 @@
 .panel-card { max-width: 440px; border-top: 4px solid var(--gold); }
 /* Eliminar: rojo de la guía de estilos */
 .btn-danger { --bs-btn-bg: #9b0f15; --bs-btn-border-color: #9b0f15; --bs-btn-hover-bg: #7a0c11; --bs-btn-hover-border-color: #7a0c11; --bs-btn-active-bg: #7a0c11; --bs-btn-active-border-color: #7a0c11; }
+
+/* Botones de las tablas: pequeños, delgados y en una sola fila */
+.table .btn-sm { --bs-btn-padding-x: .75rem; --bs-btn-padding-y: .3rem; --bs-btn-font-size: .8125rem; --bs-btn-font-weight: 600; --bs-btn-border-width: 1px; }
+.btn-outline-danger { --bs-btn-color: #9b0f15; --bs-btn-border-color: #9b0f15; --bs-btn-hover-color: #fff; --bs-btn-hover-bg: #9b0f15; --bs-btn-hover-border-color: #9b0f15; --bs-btn-active-bg: #7a0c11; --bs-btn-active-border-color: #7a0c11; --bs-btn-focus-shadow-rgb: 155, 15, 21; }

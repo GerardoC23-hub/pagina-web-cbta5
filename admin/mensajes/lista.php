@@ -88,7 +88,7 @@ require __DIR__ . '/../../comun/panel-inicio.php';
                 <th scope="col"><?= $tab === 'messages' ? 'Asunto' : 'Trámite' ?></th>
                 <th scope="col">Recibido</th>
                 <th scope="col">Estado</th>
-                <th scope="col">Acciones</th>
+                <th class="text-end" scope="col">Acciones</th>
               </tr>
             </thead>
             <tbody>
@@ -110,11 +110,11 @@ $record = [
                 <td><?= e($row['tema']) ?></td>
                 <td class="small text-nowrap"><?= e($record['recibido']) ?></td>
                 <td><span class="badge rounded-pill <?= $badges[$row['estado']] ?>"><?= e($row['estado']) ?></span></td>
-                <td>
-                  <div class="d-flex flex-wrap gap-2">
-                    <button class="btn btn-outline-primary btn-sm" type="button" data-bs-toggle="modal" data-bs-target="#attend-modal" data-modal-title="<?= $tab === 'messages' ? 'Mensaje' : 'Solicitud' ?> <?= e($row['folio']) ?>" data-record="<?= e(json_encode($record, JSON_UNESCAPED_UNICODE)) ?>"><?= $row['estado'] === 'Atendido' ? 'Ver' : 'Atender' ?></button>
+                <td class="text-nowrap">
+                  <div class="d-flex flex-nowrap justify-content-end gap-2">
+                    <button class="btn btn-sm btn-outline-primary" type="button" data-bs-toggle="modal" data-bs-target="#attend-modal" data-modal-title="<?= $tab === 'messages' ? 'Mensaje' : 'Solicitud' ?> <?= e($row['folio']) ?>" data-record="<?= e(json_encode($record, JSON_UNESCAPED_UNICODE)) ?>"><?= $row['estado'] === 'Atendido' ? 'Ver' : 'Atender' ?></button>
 <?php if ($row['estado'] === 'Atendido'): ?>
-                    <button class="btn btn-danger btn-sm" type="button" data-bs-toggle="modal" data-bs-target="#delete-modal" data-record="<?= e(json_encode(['id' => $row['id'], 'tipo' => $record['tipo'], 'name' => $row['folio']], JSON_UNESCAPED_UNICODE)) ?>">Eliminar</button>
+                    <button class="btn btn-sm btn-outline-danger" type="button" data-bs-toggle="modal" data-bs-target="#delete-modal" data-record="<?= e(json_encode(['id' => $row['id'], 'tipo' => $record['tipo'], 'name' => $row['folio']], JSON_UNESCAPED_UNICODE)) ?>">Eliminar</button>
 <?php endif; ?>
                   </div>
                 </td>
