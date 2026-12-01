@@ -42,7 +42,7 @@ mysqli_stmt_close($stmt);
 
 if ($user) {
   // No se manda otro código si ya se pidió uno hace menos de 1 minuto
-  $sql  = "SELECT id_recuperacion FROM tblrecuperacion WHERE id_usuario = ? AND creado > DATE_SUB(NOW(), INTERVAL 1 MINUTE)";
+  $sql  = "SELECT id_recuperacion FROM tblrecuperacion WHERE id_usuario = ? AND creado > DATE_SUB(NOW(), INTERVAL 1 MINUTE) AND creado <= NOW()";
   $stmt = mysqli_prepare($conexion, $sql);
   mysqli_stmt_bind_param($stmt, "i", $user['id_usuario']);
   mysqli_stmt_execute($stmt);
