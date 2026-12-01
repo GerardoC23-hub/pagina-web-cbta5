@@ -62,7 +62,7 @@ $page       = min(max(1, (int) ($_GET['page'] ?? 1)), $totalPages);
 $offset     = ($page - 1) * $perPage;
 
 // 3. Los registros de esta página, del más reciente al más antiguo
-$sql  = "SELECT fecha, usuario, accion, tabla, detalle, ip
+$sql  = "SELECT fecha, usuario, accion, tabla, detalle
          FROM tblweb_bitacora
          WHERE $condition
          ORDER BY fecha DESC, id_bitacora DESC

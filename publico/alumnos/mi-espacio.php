@@ -12,7 +12,7 @@ $scripts     = ['toast-show.js'];
 $noindex     = true;
 
 require __DIR__ . '/../../comun/cabecera-html.php';
-require __DIR__ . '/../../comun/encabezado.php';
+require __DIR__ . '/../../comun/barra-alumno.php';
 ?>
 
 <main id="principal">
@@ -40,7 +40,6 @@ require __DIR__ . '/../../comun/encabezado.php';
         <p class="fs-5 mb-3 text-gold-light">Aquí está el contenido exclusivo para alumnos.</p>
         <span class="badge rounded-pill text-bg-light fw-normal">Sesión segura · matrícula <?= h($studentId) ?></span>
       </div>
-      <a class="btn btn-outline-light" href="salir.php">Cerrar sesión</a>
     </section>
 
     <!-- Resumen -->

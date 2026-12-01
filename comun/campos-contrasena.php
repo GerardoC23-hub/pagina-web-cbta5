@@ -9,10 +9,11 @@
   </div>
 </div>
 
-<ul class="password-rules list-unstyled bg-tertiary rounded small d-grid gap-2 p-3 mb-3" id="password-rules">
-  <li data-rule="length">Mínimo 8 caracteres</li>
-  <li data-rule="upper">Una letra mayúscula</li>
-  <li data-rule="number">Un número</li>
+<ul class="password-rules row row-cols-1 row-cols-sm-2 g-2 list-unstyled bg-tertiary rounded small mx-0 p-3 mb-3" id="password-rules">
+  <li class="col" data-rule="length">Mínimo 8 caracteres</li>
+  <li class="col" data-rule="upper">Una letra mayúscula</li>
+  <li class="col" data-rule="number">Un número</li>
+  <li class="col" data-rule="symbol">Un símbolo (# * ! @)</li>
 </ul>
 
 <div class="mb-4">
