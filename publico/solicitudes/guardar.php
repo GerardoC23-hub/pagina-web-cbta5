@@ -29,12 +29,20 @@ foreach (['name', 'email', 'student_id', 'type', 'description'] as $field) {
 }
 $data['notice'] = isset($_POST['notice']) ? '1' : '';
 
-// Alumno con sesión: su matrícula y su id salen de la sesión, no del formulario
+// Alumno con sesión: su id sale de la sesión y sus datos de su cuenta, no del formulario
 $student   = $_SESSION['student'] ?? null;
 $studentId = $student ? (int) $student['id'] : null;
 
 if ($student) {
-  $data['student_id'] = $student['matricula'];
+  $stmt = mysqli_prepare($conexion, "SELECT nombre, correo, matricula FROM tblweb_alumnos WHERE id_alumno = ?");
+  mysqli_stmt_bind_param($stmt, "i", $studentId);
+  mysqli_stmt_execute($stmt);
+  $profile = mysqli_fetch_assoc(mysqli_stmt_get_result($stmt));
+  mysqli_stmt_close($stmt);
+
+  $data['name']       = $profile['nombre'];
+  $data['email']      = $profile['correo'];
+  $data['student_id'] = $profile['matricula'];
 }
 
 // Archivos: se ignoran las casillas sin archivo

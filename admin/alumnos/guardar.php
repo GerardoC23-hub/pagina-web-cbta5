@@ -5,6 +5,7 @@ require __DIR__ . '/../../comun/sesion-panel.php';
 require __DIR__ . '/../../comun/validaciones.php';
 require __DIR__ . '/contrasena-temporal.php';
 require_once __DIR__ . '/../../config/conexion.php';
+require_once __DIR__ . '/catalogos.php';
 
 panel_require_login(['Administrador']);
 
@@ -19,7 +20,7 @@ $formPage  = 'formulario.php' . ($isEditing ? '?id=' . (int) $id : '');
 
 // 1. Recibir lo que escribió el administrador
 $student = [];
-foreach (['matricula', 'nombre', 'correo'] as $field) {
+foreach (['matricula', 'nombre', 'correo', 'id_carrera', 'id_grado', 'id_grupo'] as $field) {
   $student[$field] = trim($_POST[$field] ?? '');
 }
 
@@ -52,6 +53,18 @@ if (!filter_var($student['correo'], FILTER_VALIDATE_EMAIL) || mb_strlen($student
   $errors['correo'] = 'Correo no válido.';
 }
 
+// Carrera, grado y grupo: deben ser una opción que sí existe
+$choices = [
+  'id_carrera'  => [$careers, 'id_carrera',  'Elige la carrera.'],
+  'id_grado'    => [$grades,  'id_grado',    'Elige el grado.'],
+  'id_grupo'    => [$groups,  'id_grupo',    'Elige el grupo.'],
+];
+foreach ($choices as $field => [$list, $key, $message]) {
+  if (!ctype_digit($student[$field]) || !in_array((int) $student[$field], array_map('intval', array_column($list, $key)), true)) {
+    $errors[$field] = $message;
+  }
+}
+
 // La matrícula y el correo no pueden estar en otra cuenta
 if (!$errors) {
   $currentId = $isEditing ? (int) $id : 0;
@@ -78,13 +91,13 @@ if ($errors) {
 
 // 4. Guardar
 if ($isEditing) {
-  $stmt = mysqli_prepare($conexion, "UPDATE tblweb_alumnos SET nombre = ?, correo = ? WHERE id_alumno = ?");
-  mysqli_stmt_bind_param($stmt, "ssi", $student['nombre'], $student['correo'], $id);
+  $stmt = mysqli_prepare($conexion, "UPDATE tblweb_alumnos SET nombre = ?, correo = ?, id_carrera = ?, id_grado = ?, id_grupo = ? WHERE id_alumno = ?");
+  mysqli_stmt_bind_param($stmt, "ssiiii", $student['nombre'], $student['correo'], $student['id_carrera'], $student['id_grado'], $student['id_grupo'], $id);
 } else {
   $password = tempPassword();
   $hash     = password_hash($password, PASSWORD_DEFAULT);
-  $stmt     = mysqli_prepare($conexion, "INSERT INTO tblweb_alumnos (matricula, nombre, correo, contrasena, cambiar_contrasena, estado) VALUES (?, ?, ?, ?, 1, 'Activa')");
-  mysqli_stmt_bind_param($stmt, "ssss", $student['matricula'], $student['nombre'], $student['correo'], $hash);
+  $stmt     = mysqli_prepare($conexion, "INSERT INTO tblweb_alumnos (matricula, nombre, correo, contrasena, cambiar_contrasena, estado, id_carrera, id_grado, id_grupo) VALUES (?, ?, ?, ?, 1, 'Activa', ?, ?, ?)");
+  mysqli_stmt_bind_param($stmt, "ssssiii", $student['matricula'], $student['nombre'], $student['correo'], $hash, $student['id_carrera'], $student['id_grado'], $student['id_grupo']);
 }
 $ok      = mysqli_stmt_execute($stmt);
 $error   = mysqli_stmt_error($stmt);

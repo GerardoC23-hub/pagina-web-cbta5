@@ -5,8 +5,9 @@ if (session_status() === PHP_SESSION_NONE) {
     startSecureSession();
 }
 
-// Datos que muestra la página, revisa que el enlace siga sirviendo
-require __DIR__ . '/restablecer-datos.php';
+// Datos que muestra la página (paso 3: solo si el código ya se verificó)
+$step = 3;
+require __DIR__ . '/recuperar-datos.php';
 
 // Configuración de la página
 $base        = '../../';
@@ -41,27 +42,21 @@ require __DIR__ . '/../../comun/encabezado.php';
         <div class="card shadow-sm">
           <div class="card-body p-4">
 
-<?php if ($validLink): ?>
 <?php if ($error !== ''): ?>
             <div class="alert alert-danger" role="alert"><?= h($error) ?></div>
 <?php endif; ?>
 
             <form action="restablecer-guardar.php" method="post">
-              <input type="hidden" name="token" value="<?= h($token) ?>">
               <p class="form-text mt-0 mb-3">Los campos marcados con * son obligatorios.</p>
 
 <?php require __DIR__ . '/../../comun/campos-contrasena.php'; ?>
 
               <button class="btn btn-primary w-100" type="submit">Guardar contraseña</button>
             </form>
-<?php else: ?>
-            <div class="alert alert-danger" role="alert">El enlace venció o ya se usó.</div>
-            <a class="btn btn-primary w-100" href="recuperar.php">Pedir un enlace nuevo</a>
-<?php endif; ?>
           </div>
         </div>
 
-        <p class="small text-body-secondary mt-3 mb-0">Si el enlace venció o ya se usó, <a class="fw-semibold" href="recuperar.php">pide uno nuevo</a>.</p>
+        <p class="small text-body-secondary mt-3 mb-0">Si el código venció, <a class="fw-semibold" href="recuperar.php">pide uno nuevo</a>.</p>
       </div>
     </section>
 

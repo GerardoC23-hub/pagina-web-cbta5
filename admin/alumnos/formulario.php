@@ -50,8 +50,35 @@ require __DIR__ . '/../../comun/panel-inicio.php';
               <div class="col-12">
                 <label class="form-label" for="correo">Correo *</label>
                 <input class="form-control<?= isset($errors['correo']) ? ' is-invalid' : '' ?>" id="correo" name="correo" type="email" maxlength="120" data-msg-required="Escribe el correo." data-msg-type="Escribe un correo completo, por ejemplo nombre@correo.com." value="<?= e($student['correo']) ?>" required>
-                <div class="form-text">Ahí le llega el enlace para recuperar su contraseña.</div>
+                <div class="form-text">Ahí le llega el código para recuperar su contraseña.</div>
                 <div class="invalid-feedback"><?= e($errors['correo'] ?? 'Correo no válido.') ?></div>
+              </div>
+
+              <div class="col-12">
+                <label class="form-label" for="id_carrera">Carrera *</label>
+                <select class="form-select<?= isset($errors['id_carrera']) ? ' is-invalid' : '' ?>" id="id_carrera" name="id_carrera" data-msg-required="Elige la carrera." required>
+                  <option value="">Elige una carrera</option>
+<?php showOptions($careers, 'id_carrera', 'nombre', $student['id_carrera']); ?>
+                </select>
+                <div class="invalid-feedback"><?= e($errors['id_carrera'] ?? 'Elige la carrera.') ?></div>
+              </div>
+
+              <div class="col-md-6">
+                <label class="form-label" for="id_grado">Grado *</label>
+                <select class="form-select<?= isset($errors['id_grado']) ? ' is-invalid' : '' ?>" id="id_grado" name="id_grado" data-msg-required="Elige el grado." required>
+                  <option value="">Elige</option>
+<?php showOptions($grades, 'id_grado', 'nombre', $student['id_grado']); ?>
+                </select>
+                <div class="invalid-feedback"><?= e($errors['id_grado'] ?? 'Elige el grado.') ?></div>
+              </div>
+
+              <div class="col-md-6">
+                <label class="form-label" for="id_grupo">Grupo *</label>
+                <select class="form-select<?= isset($errors['id_grupo']) ? ' is-invalid' : '' ?>" id="id_grupo" name="id_grupo" data-msg-required="Elige el grupo." required>
+                  <option value="">Elige</option>
+<?php showOptions($groups, 'id_grupo', 'nombre', $student['id_grupo']); ?>
+                </select>
+                <div class="invalid-feedback"><?= e($errors['id_grupo'] ?? 'Elige el grupo.') ?></div>
               </div>
 
             </div>
