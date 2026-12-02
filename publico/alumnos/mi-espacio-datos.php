@@ -47,8 +47,8 @@ mysqli_stmt_close($stmt);
 $newNotices   = 0;
 $openRequests = 0;
 
-foreach ($notices as $notice) {
-  if ($notice['is_new']) {
+foreach ($notices as $item) {
+  if ($item['is_new']) {
     $newNotices++;
   }
 }

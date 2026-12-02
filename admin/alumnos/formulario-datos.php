@@ -9,15 +9,16 @@ if (!function_exists('panel_require_login')) {
 }
 
 require_once __DIR__ . '/../../config/conexion.php';
+require_once __DIR__ . '/catalogos.php';
 
 $id        = $_GET['id'] ?? null;
 $isEditing = $id !== null && ctype_digit((string) $id);
 
-$student = ['matricula' => '', 'nombre' => '', 'correo' => ''];
+$student = ['matricula' => '', 'nombre' => '', 'correo' => '', 'id_carrera' => '', 'id_grado' => '', 'id_grupo' => ''];
 
 // 1. Al editar, leer el alumno de la base
 if ($isEditing) {
-  $stmt = mysqli_prepare($conexion, "SELECT matricula, nombre, correo FROM tblweb_alumnos WHERE id_alumno = ?");
+  $stmt = mysqli_prepare($conexion, "SELECT matricula, nombre, correo, id_carrera, id_grado, id_grupo FROM tblweb_alumnos WHERE id_alumno = ?");
   mysqli_stmt_bind_param($stmt, "i", $id);
   mysqli_stmt_execute($stmt);
   $found = mysqli_fetch_assoc(mysqli_stmt_get_result($stmt));

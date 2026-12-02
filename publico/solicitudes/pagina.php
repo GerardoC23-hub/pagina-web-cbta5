@@ -44,13 +44,13 @@ require __DIR__ . '/../../comun/encabezado.php';
 
             <div class="col-md-6">
               <label class="form-label" for="name">Nombre completo *</label>
-              <input class="form-control<?= isset($errors['name']) ? ' is-invalid' : '' ?>" id="name" name="name" type="text" minlength="3" maxlength="100" placeholder="Ej. Ana Pérez López" autocomplete="name" value="<?= h($data['name']) ?>" required>
+              <input class="form-control<?= isset($errors['name']) ? ' is-invalid' : '' ?>" id="name" name="name" type="text" minlength="3" maxlength="100" placeholder="Ej. Ana Pérez López" autocomplete="name" value="<?= h($data['name']) ?>"<?= $student ? ' readonly' : '' ?> required>
               <div class="invalid-feedback"><?= h($errors['name'] ?? 'Nombre: de 3 a 100 caracteres.') ?></div>
             </div>
 
             <div class="col-md-6">
               <label class="form-label" for="email">Correo electrónico *</label>
-              <input class="form-control<?= isset($errors['email']) ? ' is-invalid' : '' ?>" id="email" name="email" type="email" maxlength="120" placeholder="nombre@correo.com" autocomplete="email" value="<?= h($data['email']) ?>" required>
+              <input class="form-control<?= isset($errors['email']) ? ' is-invalid' : '' ?>" id="email" name="email" type="email" maxlength="120" placeholder="nombre@correo.com" autocomplete="email" value="<?= h($data['email']) ?>"<?= $student ? ' readonly' : '' ?> required>
               <div class="invalid-feedback"><?= h($errors['email'] ?? 'Correo no válido.') ?></div>
             </div>
 

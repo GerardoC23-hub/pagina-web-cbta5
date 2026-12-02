@@ -19,7 +19,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $id !== null && ctype_digit((string
   mysqli_stmt_close($stmt);
 
   if ($student) {
-    // 2. Contraseña nueva, sin bloqueos, y se anulan los enlaces de recuperación que tenía
+    // 2. Contraseña nueva, sin bloqueos, y se anulan los códigos de recuperación que tenía
     $password = tempPassword();
     $hash     = password_hash($password, PASSWORD_DEFAULT);
 
@@ -30,7 +30,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $id !== null && ctype_digit((string
     mysqli_stmt_close($stmt);
 
     if ($ok) {
-      $stmt = mysqli_prepare($conexion, "DELETE FROM tblweb_recuperaciones WHERE id_alumno = ?");
+      $stmt = mysqli_prepare($conexion, "DELETE FROM tblweb_recuperacion_alumnos WHERE id_alumno = ?");
       mysqli_stmt_bind_param($stmt, "i", $id);
       mysqli_stmt_execute($stmt);
       mysqli_stmt_close($stmt);

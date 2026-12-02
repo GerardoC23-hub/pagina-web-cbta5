@@ -21,16 +21,50 @@ require __DIR__ . '/../../comun/panel-inicio.php';
       <h1 class="h3 fw-bold border-start border-4 border-danger ps-3">Cuentas de alumnos</h1>
       <p class="text-secondary mb-4">Crea cuentas, restablece contraseñas y da de baja a los alumnos. La contraseña temporal se muestra una sola vez.</p>
 
-      <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-3">
-        <form class="d-flex gap-2" action="lista.php" method="get" role="search">
-          <label class="visually-hidden" for="buscar">Buscar alumno</label>
+      <form class="row g-2 mb-3" action="lista.php" method="get" role="search">
+        <div class="col-md-4">
+          <label class="form-label" for="buscar">Buscar</label>
           <input class="form-control" id="buscar" name="buscar" type="search" maxlength="100" placeholder="Matrícula o nombre" value="<?= e($search) ?>">
+        </div>
+        <div class="col-md-8">
+          <label class="form-label" for="carrera">Carrera</label>
+          <select class="form-select" id="carrera" name="carrera">
+            <option value="">Todas</option>
+<?php showOptions($careers, 'id_carrera', 'nombre', $_GET['carrera'] ?? ''); ?>
+          </select>
+        </div>
+        <div class="col-6 col-md-4">
+          <label class="form-label" for="grado">Grado</label>
+          <select class="form-select" id="grado" name="grado">
+            <option value="">Todos</option>
+<?php showOptions($grades, 'id_grado', 'nombre', $_GET['grado'] ?? ''); ?>
+          </select>
+        </div>
+        <div class="col-6 col-md-4">
+          <label class="form-label" for="grupo">Grupo</label>
+          <select class="form-select" id="grupo" name="grupo">
+            <option value="">Todos</option>
+<?php showOptions($groups, 'id_grupo', 'nombre', $_GET['grupo'] ?? ''); ?>
+          </select>
+        </div>
+        <div class="col-12 col-md-4">
+          <label class="form-label" for="estado">Estado</label>
+          <select class="form-select" id="estado" name="estado">
+            <option value="">Todos</option>
+            <option value="Activa"<?= ($_GET['estado'] ?? '') === 'Activa' ? ' selected' : '' ?>>Activa</option>
+            <option value="Baja"<?= ($_GET['estado'] ?? '') === 'Baja' ? ' selected' : '' ?>>Baja</option>
+          </select>
+        </div>
+        <div class="col-12 d-flex flex-wrap gap-2">
           <button class="btn btn-outline-primary" type="submit">Buscar</button>
-        </form>
+          <a class="btn btn-outline-secondary" href="lista.php">Limpiar</a>
+        </div>
+      </form>
+
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-3">
+        <p class="text-secondary small mb-0"><?= $total ?> <?= $total === 1 ? 'registro' : 'registros' ?></p>
         <a class="btn btn-primary" href="formulario.php">+ Agregar alumno</a>
       </div>
-
-      <p class="text-secondary small"><?= $total ?> <?= $total === 1 ? 'registro' : 'registros' ?></p>
 
 <?php if ($total > 0): ?>
       <div class="card">
@@ -41,6 +75,7 @@ require __DIR__ . '/../../comun/panel-inicio.php';
               <tr>
                 <th scope="col">Matrícula</th>
                 <th scope="col">Alumno</th>
+                <th scope="col">Carrera y grupo</th>
                 <th scope="col">Estado</th>
                 <th scope="col">Último acceso</th>
                 <th class="text-end" scope="col">Acciones</th>
@@ -55,6 +90,14 @@ require __DIR__ . '/../../comun/panel-inicio.php';
                   <?= e($student['nombre']) ?>
                   <span class="d-block small fw-normal text-secondary"><?= e($student['correo']) ?></span>
                 </th>
+                <td>
+<?php if ($student['carrera']): ?>
+                  <?= e($student['carrera']) ?>
+                  <span class="d-block small text-secondary"><?= e($student['grado'] . ' ' . $student['grupo']) ?></span>
+<?php else: ?>
+                  <span class="text-secondary">Sin asignar</span>
+<?php endif; ?>
+                </td>
                 <td>
 <?php if ($student['estado'] === 'Activa'): ?>
                   <span class="badge rounded-pill text-bg-success">Activa</span>
@@ -85,7 +128,7 @@ require __DIR__ . '/../../comun/panel-inicio.php';
 <?php showPager($page, $totalPages); ?>
       </div>
 <?php else: ?>
-      <div class="alert alert-info" role="status"><?= $search !== '' ? 'No hay alumnos con esa búsqueda.' : 'Todavía no hay alumnos. Usa «Agregar alumno» para crear el primero.' ?></div>
+      <div class="alert alert-info" role="status"><?= $filtered ? 'No hay alumnos con esa búsqueda.' : 'Todavía no hay alumnos. Usa «Agregar alumno» para crear el primero.' ?></div>
 <?php endif; ?>
 
       <!-- Ventana: restablecer contraseña -->
